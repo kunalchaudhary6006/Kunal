@@ -1,0 +1,1 @@
+// JS logic is embedded in HTML for simplicity via marked.js browser build.

@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemini AI Resume Architect</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+        transition: background 0.5s ease;
+        min-height: 100vh;
+      }
+      
+      .perspective-1000 {
+        perspective: 1000px;
+      }
+      
+      .backdrop-blur-xl {
+        backdrop-filter: blur(24px);
+      }
+      
+      .backdrop-blur-md {
+        backdrop-filter: blur(12px);
+      }
+      
+      .shadow-inner {
+        box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+      }
+      
+      .animate-fade-in {
+        animation: fade 0.8s ease-out forwards;
+      }
+      
+      @keyframes fade {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      
+      @keyframes slide {
+        from { transform: translateX(-50px); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
+      
+      @keyframes bounce {
+        0% { transform: scale(0.5); opacity: 0; }
+        60% { transform: scale(1.05); opacity: 1; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+      
+      .animate-slide-in {
+        animation: slide 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      
+      .animate-bounce-in {
+        animation: bounce 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      }
+      
+      .resume-section {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      
+      .animate-on-trigger {
+        animation-fill-mode: forwards;
+      }
+      
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      
+      ::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.1);
+        border-radius: 4px;
+      }
+      
+      ::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 4px;
+      }
+      
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(0, 0, 0, 0.3);
+      }
+      
+      .skill-bar {
+        height: 6px;
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      
+      .skill-level {
+        height: 100%;
+        border-radius: 3px;
+      }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-purple-50 dark:from-gray-900 dark:to-black">
+    <div id="root"></div>
+    
+    <!-- PDF Generation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+    
+    <!-- Simple icon components -->
+    <script>
+      // Create simple icon system
+      const Icon = ({ name, size = 16, className = '' }) => {
+        const icons = {
+          Download: '↓',
+          Sparkles: '✨',
+          Moon: '🌙',
+          Sun: '☀️',
+          Palette: '🎨',
+          Wand2: '🪄',
+          FileText: '📄',
+          ChevronRight: '›',
+          Award: '🏆',
+          GraduationCap: '🎓',
+          Briefcase: '💼',
+          Mail: '✉️',
+          Phone: '📱',
+          MapPin: '📍',
+          Globe: '🌐',
+          Linkedin: '🔗',
+          Github: '🐙',
+          Calendar: '📅',
+          Users: '👥',
+          Code: '💻',
+          Tool: '🛠️',
+          Star: '⭐',
+          CheckCircle: '✓',
+          ExternalLink: '↗️',
+          User: '👤',
+          Target: '🎯',
+          Lightbulb: '💡',
+          BarChart: '📊'
+        };
+        
+        const iconChar = icons[name] || '□';
+        return React.createElement('span', {
+          className: `inline-flex items-center justify-center ${className}`,
+          style: { fontSize: size + 'px' }
+        }, iconChar);
+      };
+      
+      // Make Icon globally available
+      window.Icon = Icon;
+    </script>
+    
+    <!-- Main Application Script -->
+    <script type="text/babel">
+      const { useState, useEffect, useRef } = React;
+      
+      // Strength Meter Component
+      function StrengthMeter({ data }) {
+        const calculateStrength = () => {
+          let score = 0;
+          if (data.name && data.name.trim()) score += 10;
+          if (data.role && data.role.trim()) score += 10;
+          if (data.email && data.email.trim()) score += 10;
+          if (data.phone && data.phone.trim()) score += 10;
+          if (data.skills && data.skills.trim()) score += 10;
+          if (data.education && data.education.trim()) score += 10;
+          if (data.experience && data.experience.trim()) score += 10;
+          if (data.projects && data.projects.trim()) score += 10;
+          if (data.summary && data.summary.trim()) score += 10;
+          if (data.languages && data.languages.trim()) score += 10;
+          return Math.min(score, 100);
+        };
+        
+        const strength = calculateStrength();
+        const getColor = () => {
+          if (strength < 40) return 'bg-red-500';
+          if (strength < 70) return 'bg-yellow-500';
+          return 'bg-green-500';
+        };
+        
+        const getText = () => {
+          if (strength < 40) return 'Basic';
+          if (strength < 70) return 'Good';
+          return 'Strong';
+        };
+        
+        return React.createElement('div', { className: 'space-y-2' },
+          React.createElement('div', { className: 'flex justify-between text-sm' },
+            React.createElement('span', { className: 'font-semibold text-gray-700 dark:text-gray-300' }, 'Resume Strength'),
+            React.createElement('span', { 
+              className: `font-bold ${strength < 40 ? 'text-red-600' : strength < 70 ? 'text-yellow-600' : 'text-green-600'}` 
+            }, getText())
+          ),
+          React.createElement('div', { className: 'h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden' },
+            React.createElement('div', {
+              className: `h-full ${getColor()} transition-all duration-500`,
+              style: { width: `${strength}%` }
+            })
+          ),
+          React.createElement('div', { className: 'text-xs text-gray-500 dark:text-gray-400 flex justify-between' },
+            React.createElement('span', null, '0%'),
+            React.createElement('span', null, '50%'),
+            React.createElement('span', null, '100%')
+          )
+        );
+      }
+      
+      // Resume Preview Component with Complete Sections
+      function ResumePreview({ data, animation, triggerAnimation }) {
+        const sectionRefs = useRef([]);
+        
+        useEffect(() => {
+          sectionRefs.current.forEach((section, index) => {
+            if (section) {
+              section.style.animation = '';
+              section.style.opacity = '0';
+              section.style.transform = 'translateY(10px)';
+              
+              setTimeout(() => {
+                if (animation === 'slide') {
+                  section.style.animation = 'slide 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+                } else if (animation === 'fade') {
+                  section.style.animation = 'fade 0.8s ease-out forwards';
+                } else if (animation === 'bounce') {
+                  section.style.animation = 'bounce 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards';
+                }
+                
+                section.style.animationDelay = `${index * 0.1}s`;
+              }, 50);
+            }
+          });
+        }, [triggerAnimation, animation]);
+        
+        const addRef = (el, index) => {
+          sectionRefs.current[index] = el;
+        };
+        
+        // Parse data
+        const skills = data.skills ? data.skills.split(',').map(s => s.trim()).filter(s => s) : [];
+        const educationLines = data.education ? data.education.split('\n').filter(line => line.trim()) : [];
+        const experienceLines = data.experience ? data.experience.split('\n').filter(line => line.trim()) : [];
+        const projectLines = data.projects ? data.projects.split('\n').filter(line => line.trim()) : [];
+        const languages = data.languages ? data.languages.split(',').map(s => s.trim()).filter(s => s) : [];
+        const certifications = data.certifications ? data.certifications.split(',').map(s => s.trim()).filter(s => s) : [];
+        
+        // Define skill levels for visualization
+        const getSkillLevel = (skill) => {
+          const skillLower = skill.toLowerCase();
+          if (skillLower.includes('expert') || skillLower.includes('advanced')) return 90;
+          if (skillLower.includes('intermediate') || skillLower.includes('proficient')) return 70;
+          if (skillLower.includes('beginner') || skillLower.includes('basic')) return 50;
+          return 75; // Default level
+        };
+        
+        let sectionIndex = 0;
+        const sections = [];
+        
+        // ========== HEADER SECTION ==========
+        sections.push(
+          React.createElement('div', {
+            ref: el => addRef(el, sectionIndex++),
+            key: 'header',
+            className: 'resume-section p-8 bg-gradient-to-r from-blue-600 to-purple-600 text-white'
+          },
+            React.createElement('div', { className: 'flex flex-col md:flex-row md:items-center justify-between' },
+              React.createElement('div', null,
+                React.createElement('h1', { className: 'text-4xl font-bold mb-2' }, data.name || 'John Doe'),
+                React.createElement('p', { className: 'text-xl opacity-90 mb-1' }, data.role || 'Professional Role'),
+                data.location && React.createElement('p', { className: 'opacity-80 flex items-center gap-2' },
+                  React.createElement(Icon, { name: 'MapPin', size: 14 }),
+                  data.location
+                )
+              ),
+              React.createElement('div', { className: 'mt-4 md:mt-0 md:text-right space-y-1' },
+                data.email && React.createElement('p', { className: 'flex items-center gap-2 md:justify-end' },
+                  React.createElement(Icon, { name: 'Mail', size: 14 }),
+                  data.email
+                ),
+                data.phone && React.createElement('p', { className: 'flex items-center gap-2 md:justify-end' },
+                  React.createElement(Icon, { name: 'Phone', size: 14 }),
+                  data.phone
+                ),
+                data.linkedin && React.createElement('p', { className: 'flex items-center gap-2 md:justify-end' },
+                  React.createElement(Icon, { name: 'Linkedin', size: 14 }),
+                  data.linkedin
+                ),
+                data.github && React.createElement('p', { className: 'flex items-center gap-2 md:justify-end' },
+                  React.createElement(Icon, { name: 'Github', size: 14 }),
+                  data.github
+                )
+              )
+            ),
+            data.summary && React.createElement('div', { className: 'mt-6 pt-6 border-t border-white/20' },
+              React.createElement('p', { className: 'opacity-90 leading-relaxed' }, data.summary)
+            )
+          )
+        );
+        
+        // ========== SKILLS SECTION ==========
+        if (skills.length > 0) {
+          sections.push(
+            React.createElement('div', {
+              ref: el => addRef(el, sectionIndex++),
+              key: 'skills',
+              className: 'resume-section p-8 border-b border-gray-100 dark:border-gray-800'
+            },
+              React.createElement('div', { className: 'flex items-center gap-2 mb-4' },
+                React.createElement(Icon, { name: 'Tool', className: 'text-blue-600 dark:text-blue-400' }),
+                React.createElement('h2', { className: 'text-xl font-bold text-gray-800 dark:text-gray-200' }, 'Technical Skills')
+              ),
+              React.createElement('div', { className: 'grid grid-cols-1 md:grid-cols-2 gap-4' },
+                skills.map((skill, i) => {
+                  const level = getSkillLevel(skill);
+                  return React.createElement('div', { key: i, className: 'space-y-1' },
+                    React.createElement('div', { className: 'flex justify-between text-sm' },
+                      React.createElement('span', { className: 'font-medium text-gray-700 dark:text-gray-300' }, skill),
+                      React.createElement('span', { className: 'text-gray-500 dark:text-gray-400 text-xs' }, `${level}%`)
+                    ),
+                    React.createElement('div', { className: 'skill-bar bg-gray-200 dark:bg-gray-700' },
+                      React.createElement('div', {
+                        className: 'skill-level bg-blue-500',
+                        style: { width: `${level}%` }
+                      })
+                    )
+                  );
+                })
+              )
+            )
+          );
+        }
+        
+        // ========== WORK EXPERIENCE ==========
+        if (experienceLines.length > 0) {
+          sections.push(
+            React.createElement('div', {
+              ref: el => addRef(el, sectionIndex++),
+              key: 'experience',
+              className: 'resume-section p-8 border-b border-gray-100 dark:border-gray-800'
+            },
+              React.createElement('div', { className: 'flex items-center gap-2 mb-4' },
+                React.createElement(Icon, { name: 'Briefcase', className: 'text-green-600 dark:text-green-400' }),
+                React.createElement('h2', { className: 'text-xl font-bold text-gray-800 dark:text-gray-200' }, 'Work Experience')
+              ),
+              React.createElement('div', { className: 'space-y-6' },
+                experienceLines.map((exp, i) => {
+                  const parts = exp.split('|');
+                  const title = parts[0]?.trim() || exp;
+                  const company = parts[1]?.trim();
+                  const duration = parts[2]?.trim();
+                  const description = parts[3]?.trim();
+                  
+                  return React.createElement('div', { key: i, className: 'pl-4 border-l-2 border-blue-200 dark:border-blue-800' },
+                    React.createElement('div', { className: 'mb-1' },
+                      React.createElement('h3', { className: 'font-bold text-gray-800 dark:text-gray-200' }, title),
+                      company && React.createElement('p', { className: 'text-gray-600 dark:text-gray-400' }, company),
+                      duration && React.createElement('p', { className: 'text-sm text-gray-500 dark:text-gray-500 flex items-center gap-1' },
+                        React.createElement(Icon, { name: 'Calendar', size: 12 }),
+                        duration
+                      )
+                    ),
+                    description && React.createElement('p', { className: 'text-gray-700 dark:text-gray-300 mt-2' }, description)
+                  );
+                })
+              )
+            )
+          );
+        }
+        
+        // ========== EDUCATION ==========
+        if (educationLines.length > 0) {
+          sections.push(
+            React.createElement('div', {
+              ref: el => addRef(el, sectionIndex++),
+              key: 'education',
+              className: 'resume-section p-8 border-b border-gray-100 dark:border-gray-800'
+            },
+              React.createElement('div', { className: 'flex items-center gap-2 mb-4' },
+                React.createElement(Icon, { name: 'GraduationCap', className: 'text-purple-600 dark:text-purple-400' }),
+                React.createElement('h2', { className: 'text-xl font-bold text-gray-800 dark:text-gray-200' }, 'Education')
+              ),
+              React.createElement('div', { className: 'space-y-4' },
+                educationLines.map((edu, i) => {
+                  const parts = edu.split('|');
+                  const degree = parts[0]?.trim() || edu;
+                  const school = parts[1]?.trim();
+                  const year = parts[2]?.trim();
+                  const gpa = parts[3]?.trim();
+                  
+                  return React.createElement('div', { key: i, className: 'flex flex-col md:flex-row md:items-start justify-between p-4 bg-gray-50 dark:bg-gray-800/30 rounded-lg' },
+                    React.createElement('div', null,
+                      React.createElement('h3', { className: 'font-bold text-gray-800 dark:text-gray-200' }, degree),
+                      school && React.createElement('p', { className: 'text-gray-600 dark:text-gray-400' }, school)
+                    ),
+                    React.createElement('div', { className: 'mt-2 md:mt-0 md:text-right' },
+                      year && React.createElement('p', { className: 'text-gray-500 dark:text-gray-500' }, year),
+                      gpa && React.createElement('p', { className: 'text-sm text-gray-600 dark:text-gray-400 mt-1' }, `GPA: ${gpa}`)
+                    )
+                  );
+                })
+              )
+            )
+          );
+        }
+        
+        // ========== PROJECTS ==========
+        if (projectLines.length > 0) {
+          sections.push(
+            React.createElement('div', {
+              ref: el => addRef(el, sectionIndex++),
+              key: 'projects',
+              className: 'resume-section p-8 border-b border-gray-100 dark:border-gray-800'
+            },
+              React.createElement('div', { className: 'flex items-center gap-2 mb-4' },
+                React.createElement(Icon, { name: 'Code', className: 'text-orange-600 dark:text-orange-400' }),
+                React.createElement('h2', { className: 'text-xl font-bold text-gray-800 dark:text-gray-200' }, 'Projects')
+              ),
+              React.createElement('div', { className: 'grid grid-cols-1 md:grid-cols-2 gap-4' },
+                projectLines.map((project, i) => {
+                  const parts = project.split('|');
+                  const title = parts[0]?.trim() || project;
+                  const tech = parts[1]?.trim();
+                  const description = parts[2]?.trim();
+                  
+                  return React.createElement('div', { key: i, className: 'p-4 bg-gray-50 dark:bg-gray-800/30 rounded-lg' },
+                    React.createElement('h3', { className: 'font-bold text-gray-800 dark:text-gray-200 mb-2' }, title),
+                    tech && React.createElement('div', { className: 'flex flex-wrap gap-1 mb-3' },
+                      tech.split(',').map((t, idx) => 
+                        React.createElement('span', {
+                          key: idx,
+                          className: 'px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-xs'
+                        }, t.trim())
+                      )
+                    ),
+                    description && React.createElement('p', { className: 'text-gray-700 dark:text-gray-300 text-sm' }, description)
+                  );
+                })
+              )
+            )
+          );
+        }
+        
+        // ========== LANGUAGES & CERTIFICATIONS ==========
+        if (languages.length > 0 || certifications.length > 0) {
+          sections.push(
+            React.createElement('div', {
+              ref: el => addRef(el, sectionIndex++),
+              key: 'additional',
+              className: 'resume-section p-8 border-b border-gray-100 dark:border-gray-800'
+            },
+              React.createElement('div', { className: 'grid grid-cols-1 md:grid-cols-2 gap-6' },
+                // Languages
+                languages.length > 0 && React.createElement('div', null,
+                  React.createElement('div', { className: 'flex items-center gap-2 mb-4' },
+                    React.createElement(Icon, { name: 'Globe', className: 'text-teal-600 dark:text-teal-400' }),
+                    React.createElement('h2', { className: 'text-lg font-bold text-gray-800 dark:text-gray-200' }, 'Languages')
+                  ),
+                  React.createElement('div', { className: 'space-y-2' },
+                    languages.map((lang, i) => {
+                      const parts = lang.split('|');
+                      const language = parts[0]?.trim() || lang;
+                      const level = parts[1]?.trim() || 'Fluent';
+                      
+                      return React.createElement('div', { key: i, className: 'flex justify-between items-center' },
+                        React.createElement('span', { className: 'text-gray-700 dark:text-gray-300' }, language),
+                        React.createElement('span', { className: 'text-sm text-gray-500 dark:text-gray-400' }, level)
+                      );
+                    })
+                  )
+                ),
+                
+                // Certifications
+                certifications.length > 0 && React.createElement('div', null,
+                  React.createElement('div', { className: 'flex items-center gap-2 mb-4' },
+                    React.createElement(Icon, { name: 'Award', className: 'text-yellow-600 dark:text-yellow-400' }),
+                    React.createElement('h2', { className: 'text-lg font-bold text-gray-800 dark:text-gray-200' }, 'Certifications')
+                  ),
+                  React.createElement('div', { className: 'space-y-2' },
+                    certifications.map((cert, i) => 
+                      React.createElement('div', { key: i, className: 'flex items-center gap-2' },
+                        React.createElement(Icon, { name: 'CheckCircle', className: 'text-green-500', size: 14 }),
+                        React.createElement('span', { className: 'text-gray-700 dark:text-gray-300' }, cert)
+                      )
+                    )
+                  )
+                )
+              )
+            )
+          );
+        }
+        
+        // ========== FOOTER ==========
+        sections.push(
+          React.createElement('div', {
+            ref: el => addRef(el, sectionIndex++),
+            key: 'footer',
+            className: 'resume-section p-6 bg-gray-50 dark:bg-gray-800/50 text-center'
+          },
+            React.createElement('p', { className: 'text-sm text-gray-500 dark:text-gray-400' },
+              'Generated with ',
+              React.createElement('span', { className: 'font-bold text-blue-600 dark:text-blue-400' }, 'Gemini AI Resume Architect'),
+              ' • ',
+              new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+            )
+          )
+        );
+        
+        return React.createElement('div', {
+          id: 'resume-preview',
+          className: 'bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-3xl shadow-2xl overflow-hidden transition-all duration-500 w-full max-w-3xl mx-auto'
+        }, sections);
+      }
+      
+      // Mock AI Service
+      const getAIResumeSuggestions = async (role, currentSkills) => {
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        
+        const summaries = {
+          'Frontend Engineer': `Senior Frontend Engineer with 5+ years of experience building scalable web applications using React, TypeScript, and modern frameworks. Passionate about creating intuitive user interfaces, optimizing performance, and mentoring junior developers.`,
+          'Data Scientist': `Data Scientist with expertise in machine learning, statistical analysis, and big data technologies. Proven track record of developing predictive models that drive business decisions and improve operational efficiency.`,
+          'Full Stack Developer': `Full Stack Developer specializing in JavaScript ecosystems. Experienced in building end-to-end web applications with React, Node.js, and cloud platforms. Strong focus on clean code and scalable architecture.`,
+          'DevOps Engineer': `DevOps Engineer with expertise in CI/CD pipelines, containerization, and cloud infrastructure. Implemented automated deployment systems reducing deployment time by 70%.`,
+          'UX Designer': `Creative UX Designer with a user-centered approach. Skilled in user research, wireframing, prototyping, and collaborating with cross-functional teams to deliver exceptional digital experiences.`
+        };
+        
+        const skillSuggestions = {
+          'Frontend Engineer': ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'GraphQL', 'Jest', 'Webpack'],
+          'Data Scientist': ['Python', 'TensorFlow', 'PyTorch', 'SQL', 'Tableau', 'Spark', 'AWS SageMaker'],
+          'Full Stack Developer': ['React', 'Node.js', 'MongoDB', 'PostgreSQL', 'AWS', 'Docker', 'GraphQL'],
+          'DevOps Engineer': ['Docker', 'Kubernetes', 'AWS', 'Terraform', 'Jenkins', 'Python', 'Linux'],
+          'UX Designer': ['Figma', 'Sketch', 'Adobe XD', 'User Research', 'Prototyping', 'HTML/CSS', 'User Testing']
+        };
+        
+        const defaultSummary = `Experienced ${role} with a proven track record of delivering high-quality solutions. Strong problem-solving skills and ability to work effectively in team environments. Committed to continuous learning and professional development.`;
+        
+        let matchedRole = null;
+        for (const key in summaries) {
+          if (role.toLowerCase().includes(key.toLowerCase())) {
+            matchedRole = key;
+            break;
+          }
+        }
+        
+        return {
+          summary: matchedRole ? summaries[matchedRole] : defaultSummary,
+          suggestedSkills: matchedRole ? skillSuggestions[matchedRole] : ['Communication', 'Problem Solving', 'Teamwork', 'Leadership', 'Adaptability']
+        };
+      };
+      
+      // Main App Component with Complete Form
+      function App() {
+        const [theme, setTheme] = useState('blue');
+        const [isDark, setIsDark] = useState(false);
+        const [animation, setAnimation] = useState('slide');
+        const [triggerAnim, setTriggerAnim] = useState(0);
+        const [isGenerating, setIsGenerating] = useState(false);
+        const [showPreview, setShowPreview] = useState(false);
+        const [suggestions, setSuggestions] = useState([]);
+        
+        const [formData, setFormData] = useState({
+          // Personal Info
+          name: '',
+          role: '',
+          email: '',
+          phone: '',
+          location: '',
+          linkedin: '',
+          github: '',
+          
+          // Core Sections
+          summary: '',
+          skills: '',
+          experience: '',
+          education: '',
+          projects: '',
+          languages: '',
+          certifications: ''
+        });
+        
+        // Theme Body Class Management
+        useEffect(() => {
+          const body = document.body;
+          body.className = `transition-colors duration-500 ${isDark ? 'dark' : ''}`;
+          
+          const gradients = {
+            blue: isDark 
+              ? 'linear-gradient(135deg, #1a202c, #000000)' 
+              : 'linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%)',
+            green: isDark
+              ? 'linear-gradient(135deg, #0f172a, #020617)'
+              : 'linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%)',
+            purple: isDark
+              ? 'linear-gradient(135deg, #1e1b4b, #0f172a)'
+              : 'linear-gradient(135deg, #fccb90 0%, #d57eeb 100%)'
+          };
+          
+          body.style.background = gradients[theme] || gradients.blue;
+          body.style.minHeight = '100vh';
+          body.style.backgroundAttachment = 'fixed';
+        }, [theme, isDark]);
+        
+        const handleInputChange = (e) => {
+          const { name, value } = e.target;
+          setFormData(prev => ({ ...prev, [name]: value }));
+        };
+        
+        const handleGenerateAI = async () => {
+          if (!formData.role.trim()) {
+            alert("Please enter a Job Role first.");
+            return;
+          }
+          
+          setIsGenerating(true);
+          
+          try {
+            const aiResult = await getAIResumeSuggestions(formData.role, formData.skills);
+            
+            setFormData(prev => ({
+              ...prev,
+              summary: aiResult.summary || prev.summary
+            }));
+            
+            setSuggestions(aiResult.suggestedSkills || []);
+            
+            setShowPreview(true);
+            setTriggerAnim(prev => prev + 1);
+          } catch (error) {
+            console.error('AI Generation error:', error);
+            alert('Failed to generate suggestions. Please try again.');
+          } finally {
+            setIsGenerating(false);
+            
+            if (window.innerWidth < 768) {
+              const previewSection = document.getElementById('preview-section');
+              if (previewSection) {
+                setTimeout(() => {
+                  previewSection.scrollIntoView({ behavior: 'smooth' });
+                }, 100);
+              }
+            }
+          }
+        };
+        
+        const addSkill = (skill) => {
+          const currentSkills = formData.skills ? formData.skills.split(',').map(s => s.trim()).filter(s => s) : [];
+          if (!currentSkills.includes(skill)) {
+            const newSkills = formData.skills ? `${formData.skills}, ${skill}` : skill;
+            setFormData(prev => ({
+              ...prev,
+              skills: newSkills
+            }));
+          }
+          setSuggestions(prev => prev.filter(s => s !== skill));
+        };
+        
+        const handleDownload = () => {
+          if (!showPreview) {
+            alert('Please generate a resume first.');
+            return;
+          }
+          
+          const element = document.getElementById('resume-preview');
+          if (!element) {
+            alert('Resume preview not found.');
+            return;
+          }
+          
+          const opt = {
+            margin: 0.5,
+            filename: `${formData.name.replace(/\s+/g, '_') || 'resume'}_Resume.pdf`,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { 
+              scale: 2, 
+              useCORS: true,
+              backgroundColor: isDark ? '#111827' : '#ffffff',
+              logging: false
+            },
+            jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+          };
+          
+          if (window.html2pdf) {
+            window.html2pdf().set(opt).from(element).save();
+          } else {
+            alert("PDF library not loaded. Please refresh the page.");
+          }
+        };
+        
+        // Sample data button
+        const loadSampleData = () => {
+          setFormData({
+            name: 'Alex Johnson',
+            role: 'Senior Frontend Engineer',
+            email: 'alex.johnson@example.com',
+            phone: '+1 (555) 123-4567',
+            location: 'San Francisco, CA',
+            linkedin: 'linkedin.com/in/alexjohnson',
+            github: 'github.com/alexjohnson',
+            
+            summary: 'Experienced Frontend Engineer with 5+ years building scalable web applications using modern JavaScript frameworks. Passionate about creating intuitive user interfaces and optimizing performance.',
+            
+            skills: 'React|Expert, TypeScript|Advanced, Next.js|Advanced, Tailwind CSS|Proficient, GraphQL|Intermediate, Jest|Proficient, Webpack|Intermediate, AWS|Intermediate',
+            
+            experience: 'Senior Frontend Engineer | TechCorp Inc. | Jan 2021 - Present | Led development of customer dashboard used by 50k+ users\nFrontend Developer | StartupXYZ | Mar 2019 - Dec 2020 | Built responsive e-commerce platform from scratch\nJunior Developer | WebSolutions | Jun 2017 - Feb 2019 | Contributed to multiple client projects',
+            
+            education: 'B.S. Computer Science | Stanford University | 2013-2017 | 3.8\nM.S. Software Engineering | MIT | 2017-2019 | 3.9',
+            
+            projects: 'E-commerce Platform | React, Node.js, MongoDB | Built full-stack e-commerce solution with payment integration\nAnalytics Dashboard | Next.js, D3.js, Firebase | Real-time analytics dashboard with data visualization\nMobile App | React Native, Redux | Cross-platform mobile application with offline support',
+            
+            languages: 'English|Native, Spanish|Fluent, French|Intermediate',
+            
+            certifications: 'AWS Certified Developer, React Professional Certificate, Google UX Design Certificate'
+          });
+          
+          setShowPreview(true);
+          setTriggerAnim(prev => prev + 1);
+        };
+        
+        return React.createElement('div', {
+          className: "min-h-screen font-sans text-gray-800 dark:text-gray-100 p-4 md:p-8"
+        },
+          React.createElement('div', {
+            className: "max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8"
+          },
+            // Left: Editor
+            React.createElement('div', { className: "lg:col-span-5 space-y-6" },
+              React.createElement('div', {
+                className: "bg-white/90 dark:bg-black/70 backdrop-blur-xl border border-white/20 dark:border-gray-700 rounded-3xl p-6 shadow-xl sticky top-8"
+              },
+                // Header
+                React.createElement('div', { className: "flex flex-col gap-4 mb-6" },
+                  React.createElement('div', { className: "flex justify-between items-center" },
+                    React.createElement('h2', {
+                      className: "text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400"
+                    }, "AI Resume Builder"),
+                    
+                    React.createElement('button', {
+                      onClick: loadSampleData,
+                      className: "text-xs bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 px-3 py-1 rounded-full transition-colors"
+                    }, "Load Sample")
+                  ),
+                  
+                  // Theme Selector
+                  React.createElement('div', { className: "flex flex-wrap gap-4 items-center justify-between" },
+                    React.createElement('div', { className: "flex bg-gray-100 dark:bg-gray-800 rounded-lg p-1" },
+                      ['blue', 'green', 'purple'].map((t) =>
+                        React.createElement('button', {
+                          key: t,
+                          onClick: () => setTheme(t),
+                          className: `w-8 h-8 rounded-md m-1 transition-transform hover:scale-110 ${theme === t ? 'ring-2 ring-offset-2 ring-gray-400 scale-110' : ''}`,
+                          style: {
+                            background: t === 'blue' ? '#667eea' : t === 'green' ? '#56ab2f' : '#8e2de2'
+                          },
+                          title: `${t} theme`
+                        })
+                      )
+                    ),
+                    
+                    // Dark/Light Toggle
+                    React.createElement('button', {
+                      onClick: () => setIsDark(!isDark),
+                      className: "p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+                    }, isDark ? 
+                      React.createElement(Icon, { name: 'Sun', className: 'text-yellow-500' }) : 
+                      React.createElement(Icon, { name: 'Moon', className: 'text-gray-700 dark:text-gray-300' })
+                    )
+                  ),
+                  
+                  // Animation Selector
+                  React.createElement('div', { className: "relative" },
+                    React.createElement(Icon, { name: 'Palette', className: "absolute left-3 top-3 text-gray-500" }),
+                    React.createElement('select', {
+                      value: animation,
+                      onChange: (e) => setAnimation(e.target.value),
+                      className: "w-full bg-gray-50 dark:bg-gray-800 border-none rounded-xl py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-blue-500 outline-none appearance-none cursor-pointer"
+                    },
+                      React.createElement('option', { value: "slide" }, "Animation: Slide In"),
+                      React.createElement('option', { value: "fade" }, "Animation: Fade In"),
+                      React.createElement('option', { value: "bounce" }, "Animation: Bounce In")
+                    )
+                  )
+                ),
+                
+                // Form Fields - Personal Info
+                React.createElement('div', { className: "space-y-4" },
+                  React.createElement('div', { className: "grid grid-cols-2 gap-4" },
+                    React.createElement('input', {
+                      name: "name",
+                      placeholder: "Full Name",
+                      value: formData.name,
+                      onChange: handleInputChange,
+                      className: "w-full p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-gray-800 outline-none transition-all text-sm"
+                    }),
+                    React.createElement('input', {
+                      name: "role",
+                      placeholder: "Job Role",
+                      value: formData.role,
+                      onChange: handleInputChange,
+                      className: "w-full p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-gray-800 outline-none transition-all text-sm"
+                    })
+                  ),
+                  
+                  React.createElement('div', { className: "grid grid-cols-2 gap-4" },
+                    React.createElement('input', {
+                      name: "email",
+                      placeholder: "Email",
+                      value: formData.email,
+                      onChange: handleInputChange,
+                      className: "w-full p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-gray-800 outline-none transition-all text-sm"
+                    }),
+                    React.createElement('input', {
+                      name: "phone",
+                      placeholder: "Phone",
+                      value: formData.phone,
+                      onChange: handleInputChange,
+                      className: "w-full p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-gray-800 outline-none transition-all text-sm"
+                    })
+                  ),
+                  
+                  React.createElement('input', {
+                    name: "location",
+                    placeholder: "Location",
+                    value: formData.location,
+                    onChange: handleInputChange,
+                    className: "w-full p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-gray-800 outline-none transition-all text-sm"
+                  }),
+                  
+                  React.createElement('div', { className: "grid grid-cols-2 gap-4" },
+                    React.createElement('input', {
+                      name: "linkedin",
+                      placeholder: "LinkedIn URL",
+                      value: formData.linkedin,
+                      onChange: handleInputChange,
+                      className: "w-full p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-gray-800 outline-none transition-all text-sm"
+                    }),
+                    React.createElement('input', {
+                      name: "github",
+                      placeholder: "GitHub URL",
+                      value: formData.github,
+                      onChange: handleInputChange,
+                      className: "w-full p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-gray-800 outline-none transition-all text-sm"
+                    })
+                  ),
+                  
+                  // Professional Summary
+                  React.createElement('div', null,
+                    React.createElement('label', { className: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" }, "Professional Summary"),
+                    React.createElement('textarea', {
+                      name: "summary",
+                      placeholder: "Write a brief summary of your professional background and skills...",
+                      value: formData.summary,
+                      onChange: handleInputChange,
+                      rows: "3",
+                      className: "w-full p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-gray-800 outline-none transition-all text-sm resize-none"
+                    })
+                  ),
+                  
+                  // Skills
+                  React.createElement('div', null,
+                    React.createElement('label', { className: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" }, "Skills (Format: Skill|Level)"),
+                    React.createElement('textarea', {
+                      name: "skills",
+                      placeholder: "React|Expert, TypeScript|Advanced, Next.js|Intermediate...",
+                      value: formData.skills,
+                      onChange: handleInputChange,
+                      rows: "3",
+                      className: "w-full p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-gray-800 outline-none transition-all text-sm resize-none"
+                    }),
+                    
+                    // AI Suggestions
+                    suggestions.length > 0 && React.createElement('div', { className: "mt-2" },
+                      React.createElement('p', { className: "text-xs font-semibold text-purple-600 mb-2 flex items-center gap-1" },
+                        React.createElement(Icon, { name: 'Sparkles' }),
+                        "AI Suggestions:"
+                      ),
+                      React.createElement('div', { className: "flex flex-wrap gap-2" },
+                        suggestions.map((s, i) =>
+                          React.createElement('button', {
+                            type: "button",
+                            key: i,
+                            onClick: () => addSkill(s),
+                            className: "text-xs bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 hover:bg-purple-200 dark:hover:bg-purple-800 px-2 py-1 rounded-md transition-colors"
+                          }, `+ ${s}`)
+                        )
+                      )
+                    )
+                  ),
+                  
+                  // Work Experience
+                  React.createElement('div', null,
+                    React.createElement('label', { className: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" }, "Work Experience (Format: Title | Company | Duration | Description)"),
+                    React.createElement('textarea', {
+                      name: "experience",
+                      placeholder: "Senior Engineer | TechCorp | 2021-Present | Led team of 5 developers...",
+                      value: formData.experience,
+                      onChange: handleInputChange,
+                      rows: "4",
+                      className: "w-full p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-gray-800 outline-none transition-all text-sm resize-none"
+                    })
+                  ),
+                  
+                  // Education
+                  React.createElement('div', null,
+                    React.createElement('label', { className: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" }, "Education (Format: Degree | School | Year | GPA)"),
+                    React.createElement('textarea', {
+                      name: "education",
+                      placeholder: "B.S. Computer Science | Stanford University | 2017 | 3.8",
+                      value: formData.education,
+                      onChange: handleInputChange,
+                      rows: "3",
+                      className: "w-full p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-gray-800 outline-none transition-all text-sm resize-none"
+                    })
+                  ),
+                  
+                  // Projects
+                  React.createElement('div', null,
+                    React.createElement('label', { className: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" }, "Projects (Format: Title | Technologies | Description)"),
+                    React.createElement('textarea', {
+                      name: "projects",
+                      placeholder: "E-commerce Platform | React, Node.js | Built full-stack solution...",
+                      value: formData.projects,
+                      onChange: handleInputChange,
+                      rows: "3",
+                      className: "w-full p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-gray-800 outline-none transition-all text-sm resize-none"
+                    })
+                  ),
+                  
+                  // Languages & Certifications
+                  React.createElement('div', { className: "grid grid-cols-2 gap-4" },
+                    React.createElement('div', null,
+                      React.createElement('label', { className: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" }, "Languages"),
+                      React.createElement('input', {
+                        name: "languages",
+                        placeholder: "English|Native, Spanish|Fluent",
+                        value: formData.languages,
+                        onChange: handleInputChange,
+                        className: "w-full p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-gray-800 outline-none transition-all text-sm"
+                      })
+                    ),
+                    React.createElement('div', null,
+                      React.createElement('label', { className: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" }, "Certifications"),
+                      React.createElement('input', {
+                        name: "certifications",
+                        placeholder: "AWS Certified, React Professional",
+                        value: formData.certifications,
+                        onChange: handleInputChange,
+                        className: "w-full p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-gray-800 outline-none transition-all text-sm"
+                      })
+                    )
+                  )
+                ),
+                
+                // Actions
+                React.createElement('div', { className: "mt-6 space-y-4" },
+                  React.createElement(StrengthMeter, { data: formData }),
+                  
+                  React.createElement('div', { className: "grid grid-cols-2 gap-4" },
+                    React.createElement('button', {
+                      onClick: handleGenerateAI,
+                      disabled: isGenerating,
+                      className: "flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-3 px-4 rounded-xl shadow-lg hover:-translate-y-1 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+                    },
+                      React.createElement(Icon, { name: 'Wand2' }),
+                      isGenerating ? 'Generating...' : 'Generate with AI'
+                    ),
+                    
+                    React.createElement('button', {
+                      onClick: handleDownload,
+                      disabled: !showPreview,
+                      className: `flex items-center justify-center gap-2 bg-gray-800 dark:bg-gray-700 hover:bg-gray-900 dark:hover:bg-gray-600 text-white font-semibold py-3 px-4 rounded-xl shadow-lg hover:-translate-y-1 transition-all text-sm ${!showPreview ? 'opacity-50 cursor-not-allowed' : ''}`
+                    },
+                      React.createElement(Icon, { name: 'Download' }),
+                      "Download PDF"
+                    )
+                  ),
+                  
+                  React.createElement('div', { className: "text-xs text-gray-500 dark:text-gray-400 text-center" },
+                    "Tip: Use | (pipe) to separate fields in multi-line inputs"
+                  )
+                )
+              )
+            ),
+            
+            // Right: Preview
+            React.createElement('div', {
+              id: "preview-section",
+              className: "lg:col-span-7"
+            },
+              React.createElement('div', { className: "sticky top-8" },
+                !showPreview ?
+                  // Empty State
+                  React.createElement('div', {
+                    className: "bg-white/40 dark:bg-gray-800/40 backdrop-blur-md border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-3xl min-h-[800px] flex flex-col items-center justify-center text-center p-8"
+                  },
+                    React.createElement('div', {
+                      className: "w-24 h-24 bg-gradient-to-br from-blue-100 to-purple-100 dark:from-gray-700 dark:to-gray-600 rounded-full flex items-center justify-center mb-6 shadow-inner"
+                    },
+                      React.createElement(Icon, { name: 'FileText', className: "text-blue-500 dark:text-blue-400", size: 24 })
+                    ),
+                    React.createElement('h3', {
+                      className: "text-2xl font-bold text-gray-700 dark:text-gray-200 mb-3"
+                    }, "Create Your Professional Resume"),
+                    React.createElement('p', {
+                      className: "text-gray-500 dark:text-gray-400 max-w-sm leading-relaxed mb-6"
+                    },
+                      "Fill in all sections on the left, then click ",
+                      React.createElement('span', {
+                        className: "font-semibold text-blue-600 dark:text-blue-400"
+                      }, "Generate with AI"),
+                      " to create a complete professional resume."
+                    ),
+                    React.createElement('button', {
+                      onClick: loadSampleData,
+                      className: "px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-lg hover:bg-blue-200 dark:hover:bg-blue-800 transition-colors"
+                    }, "View Sample Resume")
+                  ) :
+                  // Resume Preview
+                  React.createElement(React.Fragment, null,
+                    React.createElement('div', { className: "mb-4 flex justify-between items-center" },
+                      React.createElement('h3', { className: "text-lg font-semibold text-gray-700 dark:text-gray-300" }, "Live Preview"),
+                      React.createElement('span', { className: "text-xs text-gray-500 dark:text-gray-400" }, "Scroll to see all sections ↓")
+                    ),
+                    React.createElement(ResumePreview, {
+                      data: formData,
+                      animation: animation,
+                      triggerAnimation: triggerAnim
+                    }),
+                    React.createElement('div', {
+                      className: "mt-4 text-center text-sm text-gray-500 dark:text-gray-400 bg-white/50 dark:bg-gray-800/50 p-3 rounded-xl"
+                    },
+                      "Professional Resume • Animations play on Generate • ",
+                      React.createElement('button', 
+                        { 
+                          onClick: () => document.getElementById('resume-preview').scrollIntoView({ behavior: 'smooth' }),
+                          className: "text-blue-600 dark:text-blue-400 hover:underline"
+                        },
+                        "Scroll to Top"
+                      )
+                    )
+                  )
+              )
+            )
+          )
+        );
+      }
+      
+      // Render the app
+      ReactDOM.render(React.createElement(App), document.getElementById('root'));
+    </script>
+</body>
+</html>

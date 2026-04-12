@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Crime Scene Investigation - Multi-Level</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+        <div class="container">
+            <div class="header">
+                <i class="fas fa-search"></i>
+                <h1>Virtual Crime Scene Investigation</h1>
+                <i class="fas fa-fingerprint"></i>
+            </div>
+            <div class="content">
+                <h2>Welcome, Detective</h2>
+                <p>Solve challenging crime cases using advanced logic and reasoning.</p>
+                <p>Choose your investigation style: Classic or Story Mode.</p>
+                
+                <div class="level-progress">
+                    <h3>Your Progress</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="global-progress"></div>
+                    </div>
+                    <p id="progress-text">Starting your detective journey...</p>
+                </div>
+                
+                <div class="case-card">
+                    <h3>Training Available</h3>
+                    <p>Play tutorial to learn investigation techniques before tackling real cases.</p>
+                    <button id="tutorial-btn" class="btn-secondary">
+                        <i class="fas fa-graduation-cap"></i> Play Tutorial
+                    </button>
+                </div>
+                
+                <div class="home-actions">
+                    <button id="start-btn" class="btn-primary">
+                        <i class="fas fa-play"></i> Classic Investigation
+                    </button>
+                    <button id="story-mode-btn" class="btn-primary">
+                        <i class="fas fa-book-open"></i> Story Mode
+                    </button>
+                    <button id="case-library-btn" class="btn-secondary">
+                        <i class="fas fa-book"></i> Case Library
+                    </button>
+                    <button id="case-creator-btn" class="btn-secondary">
+                        <i class="fas fa-edit"></i> Create Case
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level Selection Page -->
+    <div id="level-page" class="page">
+        <div class="container">
+            <div class="header">
+                <i class="fas fa-layer-group"></i>
+                <h1>Case Files - 5 Levels</h1>
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="content">
+                <h2>Select Investigation Level</h2>
+                <p>Each case increases in complexity. Complete previous levels to unlock next ones.</p>
+                
+                <div class="levels-container">
+                    <div class="level-card" data-level="1">
+                        <div class="level-header">
+                            <span class="level-number">1</span>
+                            <h3>The Locked Room Mystery</h3>
+                            <span class="status unlocked"><i class="fas fa-lock-open"></i></span>
+                        </div>
+                        <p><strong>Difficulty:</strong> Beginner</p>
+                        <p><strong>Skills:</strong> Basic deduction, time analysis</p>
+                        <p><strong>Clues:</strong> 5 items to examine</p>
+                        <button class="level-select-btn" data-level="1">
+                            <i class="fas fa-play-circle"></i> Select Case
+                        </button>
+                    </div>
+                    
+                    <div class="level-card" data-level="2">
+                        <div class="level-header">
+                            <span class="level-number">2</span>
+                            <h3>The Digital Heist</h3>
+                            <span class="status locked" id="level-2-status"><i class="fas fa-lock"></i></span>
+                        </div>
+                        <p><strong>Difficulty:</strong> Intermediate</p>
+                        <p><strong>Skills:</strong> Digital forensics, pattern recognition</p>
+                        <p><strong>Clues:</strong> 8 items, password cracking</p>
+                        <button class="level-select-btn" data-level="2" disabled>
+                            <i class="fas fa-lock"></i> Complete Level 1 First
+                        </button>
+                    </div>
+                    
+                    <div class="level-card" data-level="3">
+                        <div class="level-header">
+                            <span class="level-number">3</span>
+                            <h3>The Poisoned Chalice</h3>
+                            <span class="status locked" id="level-3-status"><i class="fas fa-lock"></i></span>
+                        </div>
+                        <p><strong>Difficulty:</strong> Advanced</p>
+                        <p><strong>Skills:</strong> Chemical analysis, motive assessment</p>
+                        <p><strong>Clues:</strong> 10 items, lab results</p>
+                        <button class="level-select-btn" data-level="3" disabled>
+                            <i class="fas fa-lock"></i> Complete Level 2 First
+                        </button>
+                    </div>
+                    
+                    <div class="level-card" data-level="4">
+                        <div class="level-header">
+                            <span class="level-number">4</span>
+                            <h3>The Bank Vault Robbery</h3>
+                            <span class="status locked" id="level-4-status"><i class="fas fa-lock"></i></span>
+                        </div>
+                        <p><strong>Difficulty:</strong> Expert</p>
+                        <p><strong>Skills:</strong> Security systems, alibi verification</p>
+                        <p><strong>Clues:</strong> 12 items, security logs</p>
+                        <button class="level-select-btn" data-level="4" disabled>
+                            <i class="fas fa-lock"></i> Complete Level 3 First
+                        </button>
+                    </div>
+                    
+                    <div class="level-card" data-level="5">
+                        <div class="level-header">
+                            <span class="level-number">5</span>
+                            <h3>The Mastermind's Gambit</h3>
+                            <span class="status locked" id="level-5-status"><i class="fas fa-lock"></i></span>
+                        </div>
+                        <p><strong>Difficulty:</strong> Master</p>
+                        <p><strong>Skills:</strong> All previous skills, psychological profiling</p>
+                        <p><strong>Clues:</strong> 15 items, encrypted messages</p>
+                        <button class="level-select-btn" data-level="5" disabled>
+                            <i class="fas fa-lock"></i> Complete Level 4 First
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <button id="back-to-home-2" class="btn-secondary">
+                        <i class="fas fa-home"></i> Back to Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Crime Scene Page (Dynamic for each level) -->
+    <div id="scene-page" class="page">
+        <div class="container">
+            <div class="header">
+                <i class="fas fa-camera"></i>
+                <h1 id="scene-title">Crime Scene</h1>
+                <div class="level-indicator">
+                    Level <span id="current-level">1</span>
+                </div>
+            </div>
+            <div class="content">
+                <div class="scene-info">
+                    <h2 id="case-title">The Locked Room Mystery</h2>
+                    <p id="case-description">A valuable artifact was stolen from a locked room. The room was locked from inside, but the window was open. Three suspects were nearby.</p>
+                    <div class="case-timer">
+                        <i class="fas fa-clock"></i> Time Elapsed: <span id="timer">00:00</span>
+                    </div>
+                </div>
+                
+                <div class="clue-counter">
+                    <i class="fas fa-clipboard-check"></i> 
+                    Clues Found: <span id="clue-count">0</span>/<span id="total-clues">5</span>
+                </div>
+                
+                <div class="scene-layout" id="dynamic-scene">
+                    <!-- Dynamic content will be inserted by JavaScript -->
+                </div>
+                
+                <div class="clue-panel">
+                    <h3><i class="fas fa-clipboard-list"></i> Collected Evidence</h3>
+                    <div id="clue-list">
+                        <p id="no-clues">No clues collected yet. Click on items in the crime scene.</p>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <button id="to-suspects-btn" class="btn-primary" disabled>
+                        <i class="fas fa-users"></i> Interview Suspects
+                    </button>
+                    <button id="back-to-levels" class="btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Cases
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Suspects Page (Dynamic for each level) -->
+    <div id="suspects-page" class="page">
+        <div class="container">
+            <div class="header">
+                <i class="fas fa-users"></i>
+                <h1>Suspect Interviews</h1>
+                <div class="level-indicator">
+                    Level <span id="suspect-level">1</span>
+                </div>
+            </div>
+            <div class="content">
+                <h2 id="suspects-title">Three Persons of Interest</h2>
+                <p id="suspects-description">Read each suspect's statement carefully. Look for contradictions with the evidence.</p>
+                
+                <div class="suspects-container" id="dynamic-suspects">
+                    <!-- Dynamic suspects will be inserted by JavaScript -->
+                </div>
+                
+                <div class="actions">
+                    <button id="to-logic-btn" class="btn-primary">
+                        <i class="fas fa-brain"></i> Analyze Evidence
+                    </button>
+                    <button id="back-to-scene" class="btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Crime Scene
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logic Questions Page (Dynamic for each level) -->
+    <div id="logic-page" class="page">
+        <div class="container">
+            <div class="header">
+                <i class="fas fa-brain"></i>
+                <h1>Evidence Analysis</h1>
+                <div class="level-indicator">
+                    Level <span id="logic-level">1</span>
+                </div>
+            </div>
+            <div class="content">
+                <h2>Logical Reasoning Test</h2>
+                <p id="logic-description">Answer these questions based on the clues you collected. Each correct answer adds points to your score.</p>
+                
+                <div class="question-container" id="dynamic-questions">
+                    <!-- Dynamic questions will be inserted by JavaScript -->
+                </div>
+                
+                <!-- Additional challenges for higher levels -->
+                <div id="extra-challenge" class="hidden">
+                    <h3><i class="fas fa-puzzle-piece"></i> Additional Challenge</h3>
+                    <div id="challenge-content">
+                        <!-- Dynamic challenge content -->
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <button id="to-verdict-btn" class="btn-primary">
+                        <i class="fas fa-gavel"></i> Submit Analysis & Accuse
+                    </button>
+                    <button id="back-to-suspects" class="btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Suspects
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final Verdict Page -->
+    <div id="verdict-page" class="page">
+        <div class="container">
+            <div class="header">
+                <i class="fas fa-gavel"></i>
+                <h1>Final Verdict</h1>
+                <i class="fas fa-balance-scale"></i>
+            </div>
+            <div class="content">
+                <h2>Make Your Accusation</h2>
+                <p id="verdict-description">Based on the evidence and your analysis, who committed the crime?</p>
+                
+                <div class="suspects-container" id="verdict-suspects">
+                    <!-- Dynamic verdict options -->
+                </div>
+                
+                <div id="result-section" class="hidden">
+                    <div id="result-box">
+                        <h3 id="result-title"></h3>
+                        <p id="result-message"></p>
+                        
+                        <div class="score-breakdown">
+                            <h4>Score Breakdown</h4>
+                            <div id="score-details"></div>
+                        </div>
+                        
+                        <div class="level-complete">
+                            <p id="score-display"></p>
+                            <p id="level-complete-message"></p>
+                        </div>
+                        
+                        <div class="actions">
+                            <button id="next-level-btn" class="btn-primary hidden">
+                                <i class="fas fa-forward"></i> Continue to Next Level
+                            </button>
+                            <button id="restart-level-btn" class="btn-secondary">
+                                <i class="fas fa-redo"></i> Retry This Level
+                            </button>
+                            <button id="back-to-levels-2" class="btn-secondary">
+                                <i class="fas fa-layer-group"></i> Level Selection
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <button id="submit-verdict-btn" class="btn-primary" disabled>
+                        <i class="fas fa-paper-plane"></i> Submit Accusation
+                    </button>
+                    <button id="back-to-logic" class="btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Analysis
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story Mode Selection Page -->
+    <div id="story-mode-page" class="page">
+        <div class="container">
+            <div class="header">
+                <i class="fas fa-book-open"></i>
+                <h1>Story Mode</h1>
+                <i class="fas fa-scroll"></i>
+            </div>
+            <div class="content">
+                <h2>Story-Driven Investigation</h2>
+                <p>Read the story carefully and find hidden clues yourself. No items will be highlighted - you need to discover everything through careful reading!</p>
+                
+                <div class="story-intro">
+                    <div class="story-card">
+                        <h3><i class="fas fa-exclamation-circle"></i> How Story Mode Works</h3>
+                        <ul>
+                            <li><strong>1. Read Carefully:</strong> Every word in the story could be important</li>
+                            <li><strong>2. Find Clues:</strong> Click on suspicious parts of the story text</li>
+                            <li><strong>3. Take Notes:</strong> Keep track of important details</li>
+                            <li><strong>4. Solve Mystery:</strong> Use only what you discover in the story</li>
+                        </ul>
+                        <p class="warning"><i class="fas fa-lightbulb"></i> Tip: Clues are hidden in descriptions, dialogue, and scene details.</p>
+                    </div>
+                </div>
+                
+                <div class="story-levels-container">
+                    <div class="story-level-card" data-story-level="1">
+                        <div class="story-level-header">
+                            <span class="story-level-number">1</span>
+                            <h3>The Whispering Gallery</h3>
+                            <span class="story-status unlocked"><i class="fas fa-book"></i></span>
+                        </div>
+                        <p><strong>Type:</strong> Art Gallery Mystery</p>
+                        <p><strong>Setting:</strong> Victorian-era art gallery</p>
+                        <p><strong>Challenge:</strong> Find 8 hidden clues</p>
+                        <p><em>"A priceless painting whispers secrets only the observant can hear..."</em></p>
+                        <button class="story-start-btn" data-story-level="1">
+                            <i class="fas fa-play"></i> Begin Story
+                        </button>
+                    </div>
+                    
+                    <div class="story-level-card" data-story-level="2">
+                        <div class="story-level-header">
+                            <span class="story-level-number">2</span>
+                            <h3>Midnight Express</h3>
+                            <span class="story-status locked" id="story-level-2-status"><i class="fas fa-lock"></i></span>
+                        </div>
+                        <p><strong>Type:</strong> Train Mystery</p>
+                        <p><strong>Setting:</strong> Luxury overnight train</p>
+                        <p><strong>Challenge:</strong> Find 10 hidden clues</p>
+                        <p><em>"On a speeding train, everyone has secrets, and one passenger has a body to hide..."</em></p>
+                        <button class="story-start-btn" data-story-level="2" disabled id="story-btn-2">
+                            <i class="fas fa-lock"></i> Complete Story 1 First
+                        </button>
+                    </div>
+                    
+                    <div class="story-level-card" data-story-level="3">
+                        <div class="story-level-header">
+                            <span class="story-level-number">3</span>
+                            <h3>Digital Ghost</h3>
+                            <span class="story-status locked" id="story-level-3-status"><i class="fas fa-lock"></i></span>
+                        </div>
+                        <p><strong>Type:</strong> Cyber Mystery</p>
+                        <p><strong>Setting:</strong> Abandoned tech startup</p>
+                        <p><strong>Challenge:</strong> Find 12 hidden clues</p>
+                        <p><em>"Code doesn't lie, but programmers do. Can you debug a murder?"</em></p>
+                        <button class="story-start-btn" data-story-level="3" disabled id="story-btn-3">
+                            <i class="fas fa-lock"></i> Complete Story 2 First
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <button id="back-to-home-from-story" class="btn-secondary">
+                        <i class="fas fa-home"></i> Back to Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story Reading Page -->
+    <div id="story-reading-page" class="page">
+        <div class="container">
+            <div class="header">
+                <i class="fas fa-book-reader"></i>
+                <h1 id="story-title">Story Reading</h1>
+                <div class="story-progress">
+                    <span id="story-clues-found">0</span>/<span id="story-total-clues">8</span> Clues
+                </div>
+            </div>
+            <div class="content">
+                <div class="story-info">
+                    <div class="story-meta">
+                        <span class="story-chapter" id="story-chapter">Chapter 1</span>
+                        <span class="story-timer"><i class="fas fa-clock"></i> <span id="story-timer">00:00</span></span>
+                    </div>
+                </div>
+                
+                <div class="story-reading-container">
+                    <div class="story-text" id="story-text-content">
+                        <!-- Story content will be inserted here dynamically -->
+                    </div>
+                    
+                    <div class="story-notes-panel">
+                        <h3><i class="fas fa-clipboard"></i> Your Investigation Notes</h3>
+                        <div id="story-notes-list">
+                            <p class="empty-notes">No clues found yet. Click on suspicious parts of the story to collect clues.</p>
+                        </div>
+                        <div class="notes-actions">
+                            <button id="add-custom-note" class="btn-secondary btn-small">
+                                <i class="fas fa-plus"></i> Add Custom Note
+                            </button>
+                            <button id="clear-notes" class="btn-secondary btn-small">
+                                <i class="fas fa-trash"></i> Clear All
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="story-navigation">
+                    <div class="story-hint">
+                        <p><i class="fas fa-lightbulb"></i> <strong>Investigation Tip:</strong> <span id="story-current-hint">Look for inconsistencies, specific times, unusual behavior, or detailed descriptions</span></p>
+                    </div>
+                    
+                    <div class="actions">
+                        <button id="continue-story-btn" class="btn-primary">
+                            <i class="fas fa-forward"></i> Continue Reading
+                        </button>
+                        <button id="to-story-suspects-btn" class="btn-primary" disabled>
+                            <i class="fas fa-users"></i> Interview Suspects
+                        </button>
+                        <button id="back-to-story-mode" class="btn-secondary">
+                            <i class="fas fa-book"></i> Back to Stories
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story Suspects Page -->
+    <div id="story-suspects-page" class="page">
+        <div class="container">
+            <div class="header">
+                <i class="fas fa-user-secret"></i>
+                <h1>Story Suspects</h1>
+                <div class="story-progress">
+                    Story <span id="story-suspects-level">1</span>
+                </div>
+            </div>
+            <div class="content">
+                <h2>Characters From The Story</h2>
+                <p>Based on your investigation notes, interview these characters from the story.</p>
+                
+                <div class="story-suspects-container" id="story-suspects-content">
+                    <!-- Dynamic story suspects will be inserted here -->
+                </div>
+                
+                <div class="actions">
+                    <button id="to-story-logic-btn" class="btn-primary">
+                        <i class="fas fa-brain"></i> Analyze Story Evidence
+                    </button>
+                    <button id="back-to-story-reading" class="btn-secondary">
+                        <i class="fas fa-book-open"></i> Back to Story
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story Logic Questions Page -->
+    <div id="story-logic-page" class="page">
+        <div class="container">
+            <div class="header">
+                <i class="fas fa-puzzle-piece"></i>
+                <h1>Story Analysis</h1>
+                <div class="story-progress">
+                    Story <span id="story-logic-level">1</span>
+                </div>
+            </div>
+            <div class="content">
+                <h2>Analyze Your Findings</h2>
+                <p>Answer questions based on the clues you discovered in the story.</p>
+                
+                <div class="story-questions-container" id="story-questions-content">
+                    <!-- Dynamic story questions will be inserted here -->
+                </div>
+                
+                <div class="actions">
+                    <button id="to-story-verdict-btn" class="btn-primary">
+                        <i class="fas fa-gavel"></i> Make Your Accusation
+                    </button>
+                    <button id="back-to-story-suspects" class="btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Suspects
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story Verdict Page -->
+    <div id="story-verdict-page" class="page">
+        <div class="container">
+            <div class="header">
+                <i class="fas fa-balance-scale"></i>
+                <h1>Story Verdict</h1>
+                <i class="fas fa-scroll"></i>
+            </div>
+            <div class="content">
+                <h2>Reveal the Truth</h2>
+                <p>Based on the story evidence you discovered, who is responsible?</p>
+                
+                <div class="story-verdict-container" id="story-verdict-content">
+                    <!-- Dynamic story verdict options will be inserted here -->
+                </div>
+                
+                <div id="story-result-section" class="hidden">
+                    <div id="story-result-box">
+                        <h3 id="story-result-title"></h3>
+                        <p id="story-result-message"></p>
+                        
+                        <div class="story-score-breakdown">
+                            <h4>Story Investigation Score</h4>
+                            <div id="story-score-details"></div>
+                        </div>
+                        
+                        <div class="story-complete">
+                            <p id="story-score-display"></p>
+                            <p id="story-complete-message"></p>
+                        </div>
+                        
+                        <div class="actions">
+                            <button id="next-story-btn" class="btn-primary hidden">
+                                <i class="fas fa-forward"></i> Next Story
+                            </button>
+                            <button id="restart-story-btn" class="btn-secondary">
+                                <i class="fas fa-redo"></i> Re-read Story
+                            </button>
+                            <button id="back-to-story-select" class="btn-secondary">
+                                <i class="fas fa-book"></i> Story Selection
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <button id="submit-story-verdict-btn" class="btn-primary" disabled>
+                        <i class="fas fa-paper-plane"></i> Submit Conclusion
+                    </button>
+                    <button id="back-to-story-logic" class="btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Analysis
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Case Creator Page -->
+    <div id="creator-page" class="page">
+        <div class="container">
+            <div class="header">
+                <i class="fas fa-edit"></i>
+                <h1>Case Creator</h1>
+                <i class="fas fa-tools"></i>
+            </div>
+            <div class="content">
+                <h2>Design Your Own Crime Case</h2>
+                <p>Create custom cases to challenge other detectives!</p>
+                
+                <div class="creator-form">
+                    <!-- Case Information Section -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-heading"></i> Case Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="case-title-input">Case Title:</label>
+                                <input type="text" id="case-title-input" placeholder="Enter case title" maxlength="50">
+                            </div>
+                            <div class="form-group">
+                                <label for="case-difficulty">Difficulty Level:</label>
+                                <select id="case-difficulty">
+                                    <option value="beginner">Beginner</option>
+                                    <option value="intermediate">Intermediate</option>
+                                    <option value="advanced">Advanced</option>
+                                    <option value="expert">Expert</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="case-description-input">Case Description:</label>
+                            <textarea id="case-description-input" placeholder="Describe the crime scene, what happened, and any important background information..." rows="4" maxlength="300"></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Clues Section -->
+                    <div class="form-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-search"></i> Clues & Evidence</h3>
+                            <p class="section-subtitle">Add 3-8 clues that detectives will find at the crime scene</p>
+                        </div>
+                        <div id="clues-container">
+                            <div class="clue-item-form">
+                                <div class="clue-header">
+                                    <h4>Clue 1</h4>
+                                    <button class="remove-clue-btn" onclick="caseCreator.removeClueField(this)"><i class="fas fa-times"></i></button>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Clue Name:</label>
+                                        <input type="text" class="clue-name" placeholder="e.g., Bloody Knife">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Icon (Font Awesome class):</label>
+                                        <input type="text" class="clue-icon" placeholder="fa-knife" value="fa-search">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Clue Description:</label>
+                                    <textarea class="clue-text" placeholder="Describe what the detective finds when examining this clue..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Investigation Hint (optional):</label>
+                                    <textarea class="clue-hint" placeholder="A hint to help the detective understand the clue's significance..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <button id="add-clue-btn" class="btn-secondary">
+                            <i class="fas fa-plus"></i> Add Another Clue
+                        </button>
+                    </div>
+                    
+                    <!-- Suspects Section -->
+                    <div class="form-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-user-secret"></i> Suspects</h3>
+                            <p class="section-subtitle">Add 3 suspects. Exactly one must be the criminal.</p>
+                        </div>
+                        <div id="suspects-container">
+                            <!-- Suspect 1 (Criminal) -->
+                            <div class="suspect-form-card criminal">
+                                <div class="suspect-header">
+                                    <h4><i class="fas fa-crown"></i> Suspect 1 - The Criminal</h4>
+                                    <div class="criminal-badge">Criminal</div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Name:</label>
+                                        <input type="text" class="suspect-name" placeholder="Suspect's full name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Role/Occupation:</label>
+                                        <input type="text" class="suspect-role" placeholder="e.g., Butler, Business Partner">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Icon (Font Awesome class):</label>
+                                        <input type="text" class="suspect-icon" placeholder="fa-user-tie" value="fa-user">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Statement/Alibi:</label>
+                                    <textarea class="suspect-statement" placeholder="What the suspect says when interviewed..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Additional Information:</label>
+                                    <textarea class="suspect-info" placeholder="Motive, opportunity, suspicious behavior..."></textarea>
+                                </div>
+                                <div class="criminal-checkbox">
+                                    <label class="criminal-label">
+                                        <input type="radio" name="criminal" value="0" checked>
+                                        <span class="checkmark"></span>
+                                        This is the criminal
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Suspect 2 (Innocent) -->
+                            <div class="suspect-form-card">
+                                <div class="suspect-header">
+                                    <h4><i class="fas fa-user"></i> Suspect 2 - Innocent</h4>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Name:</label>
+                                        <input type="text" class="suspect-name" placeholder="Suspect's full name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Role/Occupation:</label>
+                                        <input type="text" class="suspect-role" placeholder="e.g., Maid, Neighbor">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Icon (Font Awesome class):</label>
+                                        <input type="text" class="suspect-icon" placeholder="fa-user-tie" value="fa-user">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Statement/Alibi:</label>
+                                    <textarea class="suspect-statement" placeholder="What the suspect says when interviewed..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Additional Information:</label>
+                                    <textarea class="suspect-info" placeholder="Motive, opportunity, suspicious behavior..."></textarea>
+                                </div>
+                                <div class="criminal-checkbox">
+                                    <label class="criminal-label">
+                                        <input type="radio" name="criminal" value="1">
+                                        <span class="checkmark"></span>
+                                        This is the criminal
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Suspect 3 (Innocent) -->
+                            <div class="suspect-form-card">
+                                <div class="suspect-header">
+                                    <h4><i class="fas fa-user"></i> Suspect 3 - Innocent</h4>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Name:</label>
+                                        <input type="text" class="suspect-name" placeholder="Suspect's full name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Role/Occupation:</label>
+                                        <input type="text" class="suspect-role" placeholder="e.g., Family Member, Colleague">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Icon (Font Awesome class):</label>
+                                        <input type="text" class="suspect-icon" placeholder="fa-user-tie" value="fa-user">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Statement/Alibi:</label>
+                                    <textarea class="suspect-statement" placeholder="What the suspect says when interviewed..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Additional Information:</label>
+                                    <textarea class="suspect-info" placeholder="Motive, opportunity, suspicious behavior..."></textarea>
+                                </div>
+                                <div class="criminal-checkbox">
+                                    <label class="criminal-label">
+                                        <input type="radio" name="criminal" value="2">
+                                        <span class="checkmark"></span>
+                                        This is the criminal
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Questions Section -->
+                    <div class="form-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-question-circle"></i> Logic Questions</h3>
+                            <p class="section-subtitle">Add 3-5 multiple-choice questions based on the evidence</p>
+                        </div>
+                        <div id="questions-container">
+                            <div class="question-form">
+                                <div class="question-header">
+                                    <h4>Question 1</h4>
+                                    <button class="remove-question-btn" onclick="caseCreator.removeQuestionField(this)"><i class="fas fa-times"></i></button>
+                                </div>
+                                <div class="form-group">
+                                    <label>Question Text:</label>
+                                    <textarea class="question-text" placeholder="Enter the question..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Options:</label>
+                                    <div class="option-group">
+                                        <div class="option-item">
+                                            <span class="option-letter">A</span>
+                                            <input type="text" class="option" placeholder="Option A">
+                                        </div>
+                                        <div class="option-item">
+                                            <span class="option-letter">B</span>
+                                            <input type="text" class="option" placeholder="Option B">
+                                        </div>
+                                        <div class="option-item">
+                                            <span class="option-letter">C</span>
+                                            <input type="text" class="option" placeholder="Option C">
+                                        </div>
+                                        <div class="option-item">
+                                            <span class="option-letter">D</span>
+                                            <input type="text" class="option" placeholder="Option D">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Correct Answer:</label>
+                                    <select class="correct-answer">
+                                        <option value="A">A</option>
+                                        <option value="B">B</option>
+                                        <option value="C">C</option>
+                                        <option value="D">D</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Explanation (shown after answering):</label>
+                                    <textarea class="explanation" placeholder="Explain why this is the correct answer..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <button id="add-question-btn" class="btn-secondary">
+                            <i class="fas fa-plus"></i> Add Another Question
+                        </button>
+                    </div>
+                    
+                    <!-- Special Challenge Section -->
+                    <div class="form-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-puzzle-piece"></i> Special Challenge (Optional)</h3>
+                            <p class="section-subtitle">Add an extra puzzle for advanced detectives</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="challenge-type">Challenge Type:</label>
+                            <select id="challenge-type">
+                                <option value="none">No Challenge</option>
+                                <option value="password">Password Cracking</option>
+                                <option value="chemical">Chemical Analysis</option>
+                                <option value="cipher">Encryption Puzzle</option>
+                                <option value="timeline">Timeline Analysis</option>
+                            </select>
+                        </div>
+                        
+                        <div id="challenge-details" class="hidden">
+                            <!-- Password Challenge -->
+                            <div id="password-challenge-details" class="challenge-detail hidden">
+                                <div class="form-group">
+                                    <label for="password-hint-input">Password Hint (shown to player):</label>
+                                    <input type="text" id="password-hint-input" placeholder="e.g., The suspect's birth year">
+                                </div>
+                                <div class="form-group">
+                                    <label for="password-answer-input">Correct Password:</label>
+                                    <input type="text" id="password-answer-input" placeholder="The actual password">
+                                </div>
+                            </div>
+                            
+                            <!-- Chemical Challenge -->
+                            <div id="chemical-challenge-details" class="challenge-detail hidden">
+                                <div class="form-group">
+                                    <label for="chemical-question-input">Challenge Question:</label>
+                                    <input type="text" id="chemical-question-input" placeholder="e.g., Which chemical compound was found?">
+                                </div>
+                                <div class="form-group">
+                                    <label for="chemical-answer-input">Correct Answer:</label>
+                                    <input type="text" id="chemical-answer-input" placeholder="e.g., KCN">
+                                </div>
+                                <div class="form-group">
+                                    <label>Options (leave blank if not multiple choice):</label>
+                                    <div class="option-group">
+                                        <input type="text" class="chemical-option" placeholder="Option 1">
+                                        <input type="text" class="chemical-option" placeholder="Option 2">
+                                        <input type="text" class="chemical-option" placeholder="Option 3">
+                                        <input type="text" class="chemical-option" placeholder="Option 4">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Cipher Challenge -->
+                            <div id="cipher-challenge-details" class="challenge-detail hidden">
+                                <div class="form-group">
+                                    <label for="cipher-question-input">Challenge Question:</label>
+                                    <input type="text" id="cipher-question-input" placeholder="e.g., Decode the secret message">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cipher-message-input">Encrypted Message:</label>
+                                    <textarea id="cipher-message-input" placeholder="Enter the encrypted message..." rows="2"></textarea>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="cipher-shift-input">Caesar Cipher Shift (1-25):</label>
+                                        <input type="number" id="cipher-shift-input" placeholder="Shift amount" min="1" max="25" value="3">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cipher-answer-input">Decoded Message:</label>
+                                        <input type="text" id="cipher-answer-input" placeholder="What the message says when decoded">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Timeline Challenge -->
+                            <div id="timeline-challenge-details" class="challenge-detail hidden">
+                                <div class="form-group">
+                                    <label for="timeline-question-input">Challenge Question:</label>
+                                    <input type="text" id="timeline-question-input" placeholder="e.g., What time discrepancy did you find?">
+                                </div>
+                                <div class="form-group">
+                                    <label for="timeline-answer-input">Correct Answer (in minutes):</label>
+                                    <input type="number" id="timeline-answer-input" placeholder="e.g., 15" min="1" max="120">
+                                </div>
+                                <div class="form-group">
+                                    <label for="timeline-data-input">Timeline Data (show to player):</label>
+                                    <textarea id="timeline-data-input" placeholder="Enter timeline/log data..." rows="3"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button id="preview-case-btn" class="btn-secondary">
+                            <i class="fas fa-eye"></i> Preview Case
+                        </button>
+                        <button id="save-case-btn" class="btn-primary">
+                            <i class="fas fa-save"></i> Save & Play Case
+                        </button>
+                        <button id="back-to-home-creator" class="btn-secondary">
+                            <i class="fas fa-home"></i> Back to Home
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Case Library Page -->
+    <div id="library-page" class="page">
+        <div class="container">
+            <div class="header">
+                <i class="fas fa-book"></i>
+                <h1>Case Library</h1>
+                <i class="fas fa-archive"></i>
+            </div>
+            <div class="content">
+                <h2>Your Created Cases</h2>
+                <p>Play cases created by you or other players.</p>
+                
+                <div class="case-library-actions">
+                    <button id="create-new-case-btn" class="btn-primary">
+                        <i class="fas fa-plus-circle"></i> Create New Case
+                    </button>
+                    <button id="load-sample-cases-btn" class="btn-secondary">
+                        <i class="fas fa-download"></i> Load Sample Cases
+                    </button>
+                </div>
+                
+                <div id="user-cases-container" class="cases-grid">
+                    <p id="no-cases-message">No cases created yet. Create your first case!</p>
+                </div>
+                
+                <div class="sample-cases-section">
+                    <h3>Sample Community Cases</h3>
+                    <div id="sample-cases-container" class="cases-grid">
+                        <!-- Sample cases will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <button id="back-to-home-library" class="btn-secondary">
+                        <i class="fas fa-home"></i> Back to Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clue Modal -->
+    <div id="clue-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-clue-title">New Evidence Found!</h3>
+                <button id="close-modal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="clue-text"></p>
+                <div id="clue-hint" class="hidden">
+                    <h4><i class="fas fa-lightbulb"></i> Investigative Hint</h4>
+                    <p id="hint-text"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Password Modal (for Level 2) -->
+    <div id="password-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-key"></i> Encrypted File Found</h3>
+                <button id="close-password-modal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>You found an encrypted file. The password hint is: <strong id="password-hint"></strong></p>
+                <div class="password-input">
+                    <input type="text" id="password-input" placeholder="Enter password">
+                    <button id="submit-password" class="btn-primary">Decrypt</button>
+                </div>
+                <p id="password-feedback" class="hidden"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lab Analysis Modal (for Level 3) -->
+    <div id="lab-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-flask"></i> Lab Analysis Required</h3>
+                <button id="close-lab-modal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Chemical analysis results:</p>
+                <div id="lab-results"></div>
+                <div class="chemical-test">
+                    <p>Test the substance with:</p>
+                    <div class="chemical-options" id="chemical-options"></div>
+                    <p id="chemical-result" class="hidden"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Security System Modal (for Level 4) -->
+    <div id="security-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-shield-alt"></i> Security System Analysis</h3>
+                <button id="close-security-modal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Security log data:</p>
+                <div id="security-log"></div>
+                <div class="time-analysis">
+                    <p>Enter the time discrepancy you found (in minutes):</p>
+                    <input type="number" id="time-discrepancy" min="1" max="60">
+                    <button id="submit-time" class="btn-primary">Analyze</button>
+                    <p id="time-result" class="hidden"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Encryption Puzzle Modal (for Level 5) -->
+    <div id="puzzle-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-code"></i> Encryption Puzzle</h3>
+                <button id="close-puzzle-modal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Decode the encrypted message:</p>
+                <div id="encrypted-message"></div>
+                <div class="decryption-tool">
+                    <p>Shift each letter by:</p>
+                    <input type="range" id="caesar-shift" min="1" max="25" value="1">
+                    <span id="shift-value">1</span>
+                    <div id="decoded-message"></div>
+                    <button id="submit-decryption" class="btn-primary">This is the correct shift</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Case Preview Modal -->
+    <div id="preview-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Case Preview</h3>
+                <button id="close-preview-modal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="preview-content"></div>
+            </div>
+            <div class="modal-actions">
+                <button id="close-preview-btn" class="btn-secondary">Close</button>
+                <button id="play-preview-case-btn" class="btn-primary">Play This Case</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Custom Note Modal -->
+    <div id="custom-note-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Add Custom Investigation Note</h3>
+                <button id="close-custom-note-modal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Add your own observation or theory about the story:</p>
+                <textarea id="custom-note-text" placeholder="Type your observation here..." rows="4"></textarea>
+                <div class="modal-actions">
+                    <button id="cancel-custom-note" class="btn-secondary">Cancel</button>
+                    <button id="save-custom-note" class="btn-primary">Save Note</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story Clue Found Modal -->
+    <div id="story-clue-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-search"></i> Clue Discovered!</h3>
+                <button id="close-story-clue-modal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="story-clue-text"></p>
+                <div class="clue-context">
+                    <p><strong>Why this is important:</strong> <span id="clue-context-text"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

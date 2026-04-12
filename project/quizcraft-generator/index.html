@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en" class="dark"><head><title>QuizCraft</title><script src="https://cdn.tailwindcss.com"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></head><body class="bg-[#050505] text-white min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-xl p-8 rounded-[2rem] bg-gradient-to-b from-gray-900 to-black border border-gray-800 shadow-[0_0_50px_rgba(255,255,255,0.03)] relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500"></div>
+            <div class="text-center mb-10"><i class="fas fa-brain text-4xl mb-4 bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-500"></i><h1 class="text-3xl font-black mb-2 tracking-tight">QuizCraft AI</h1><p class="text-gray-400 text-sm">Generate comprehensive quizzes on any topic instantly.</p></div>
+            <div id="ui">
+                <input id="topic" type="text" class="w-full bg-gray-800/50 border border-gray-700 rounded-xl px-5 py-4 text-center font-medium focus:outline-none focus:border-pink-500 mb-4 transition" placeholder="Enter a topic (e.g. World War II)">
+                <button onclick="gen()" class="w-full font-bold bg-white text-black py-4 rounded-xl hover:bg-gray-200 transition">Generate Magic</button>
+            </div>
+        </div><script src="script.js"></script>
+<!-- PROJECT_INFO_MODAL_START -->
+<div id="projectInfoFab" onclick="document.getElementById(`projectInfoModal`).classList.remove(`hidden`); document.getElementById(`projectInfoModal`).classList.add(`flex`);" class="fixed bottom-6 right-6 w-14 h-14 bg-indigo-600 hover:bg-indigo-500 text-white rounded-full flex items-center justify-center shadow-[0_10px_25px_rgba(79,70,229,0.5)] cursor-pointer z-50 hover:scale-110 transition-transform">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+</div>
+<div id="projectInfoModal" class="hidden fixed inset-0 z-[100] items-center justify-center px-4 bg-black/60 backdrop-blur-sm transition-all duration-300">
+    <div class="bg-gray-900 border border-gray-700 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden transform scale-100 transition-transform">
+        <div class="flex justify-between items-center p-6 border-b border-gray-800">
+            <h3 class="text-2xl font-bold text-white tracking-tight">QuizCraft Generator</h3>
+            <button onclick="document.getElementById(`projectInfoModal`).classList.add(`hidden`); document.getElementById(`projectInfoModal`).classList.remove(`flex`);" class="text-gray-400 hover:text-white transition"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg></button>
+        </div>
+        <div class="p-6 space-y-6">
+            <div>
+                <h4 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Project Overview</h4>
+                <p class="text-gray-300 text-sm leading-relaxed">This project is a high-fidelity prototype built to demonstrate production-level UI/UX and functional architecture within a developer portfolio ecosystem.</p>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Technologies Used</h4>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-indigo-500/10 text-indigo-400 text-xs font-semibold rounded-full border border-indigo-500/20">AI Simulation</span><span class="px-3 py-1 bg-indigo-500/10 text-indigo-400 text-xs font-semibold rounded-full border border-indigo-500/20">JS Timers</span>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Key Features & Architecture</h4>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-green-500/10 text-green-400 text-xs font-semibold rounded-full border border-green-500/20">Delayed response handling</span><span class="px-3 py-1 bg-green-500/10 text-green-400 text-xs font-semibold rounded-full border border-green-500/20">Sequential UI manipulation</span>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gray-800 p-6 flex justify-between items-center border-t border-gray-700">
+            <a href="../../projects.html" class="text-sm font-medium text-gray-400 hover:text-white transition group">&larr; <span class="group-hover:underline">Back to Portfolio</span></a>
+            <a href="https://github.com/kunalchaudhary6006" target="_blank" class="px-4 py-2 bg-white text-black font-bold text-sm rounded-lg hover:bg-gray-200 transition shadow-lg shadow-white/10">View Source</a>
+        </div>
+    </div>
+</div>
+<!-- PROJECT_INFO_MODAL_END -->
+</body></html>

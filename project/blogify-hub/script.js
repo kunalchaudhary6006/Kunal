@@ -1,0 +1,5 @@
+const posts=[{title:"Understanding React Hooks",content:"Hooks let you use state and other React features without writing a class..."},{title:"Mastering Tailwind CSS",content:"Tailwind is a utility-first CSS framework for rapidly building custom UI..."}];
+function render(){const c=document.getElementById('posts');c.innerHTML=posts.map(p=>`<div class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-teal-400 transition-colors"><h2 class="text-2xl font-bold mb-2">${p.title}</h2><p class="text-gray-400">${p.content}</p></div>`).join('');}
+function filterBlogs(){const q=document.getElementById('search').value.toLowerCase();const f=posts.filter(p=>p.title.toLowerCase().includes(q));document.getElementById('posts').innerHTML=f.map(p=>`<div class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-teal-400 transition-colors"><h2 class="text-2xl font-bold mb-2">${p.title}</h2><p class="text-gray-400">${p.content}</p></div>`).join('');}
+function addMockBlog(){posts.unshift({title:"New Generated Post",content:"This is a dynamically added blog post to demonstrate state."});render();}
+render();

@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en" class="dark"><head><title>ChatWave</title><script src="https://cdn.tailwindcss.com"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></head><body class="bg-gray-900 flex items-center justify-center h-screen px-4">
+        <div class="w-full max-w-md bg-gray-800 rounded-[2rem] h-[80vh] flex flex-col shadow-2xl border border-gray-700 overflow-hidden">
+            <div class="bg-gray-800/90 backdrop-blur border-b border-gray-700 p-4 flex items-center gap-3"><div class="w-10 h-10 bg-indigo-500 rounded-full flex items-center justify-center font-bold text-white shadow shadow-indigo-500/50">AI</div><div><h2 class="font-bold text-white leading-tight">WaveBot</h2><p class="text-xs text-green-400 font-medium">Online</p></div></div>
+            <div id="chat" class="flex-1 overflow-y-auto p-4 space-y-4 font-sans"><div class="flex"><div class="bg-gray-700 text-white px-4 py-2 rounded-2xl rounded-tl-none max-w-[80%] shadow-sm">Hello! How can I help you ride the wave today? 🏄‍♂️</div></div></div>
+            <div class="p-4 bg-gray-800 border-t border-gray-700">
+                <form onsubmit="send(event)" class="flex gap-2">
+                    <input id="msg" type="text" class="flex-1 bg-gray-900 text-white rounded-full px-4 py-2 outline-none focus:ring-1 focus:ring-indigo-500 border border-gray-700" placeholder="Type a message...">
+                    <button class="w-10 h-10 bg-indigo-600 rounded-full text-white flex items-center justify-center hover:bg-indigo-500 transition"><i class="fas fa-paper-plane text-sm"></i></button>
+                </form>
+            </div>
+        </div>
+        <script src="script.js"></script>
+<!-- PROJECT_INFO_MODAL_START -->
+<div id="projectInfoFab" onclick="document.getElementById(`projectInfoModal`).classList.remove(`hidden`); document.getElementById(`projectInfoModal`).classList.add(`flex`);" class="fixed bottom-6 right-6 w-14 h-14 bg-indigo-600 hover:bg-indigo-500 text-white rounded-full flex items-center justify-center shadow-[0_10px_25px_rgba(79,70,229,0.5)] cursor-pointer z-50 hover:scale-110 transition-transform">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+</div>
+<div id="projectInfoModal" class="hidden fixed inset-0 z-[100] items-center justify-center px-4 bg-black/60 backdrop-blur-sm transition-all duration-300">
+    <div class="bg-gray-900 border border-gray-700 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden transform scale-100 transition-transform">
+        <div class="flex justify-between items-center p-6 border-b border-gray-800">
+            <h3 class="text-2xl font-bold text-white tracking-tight">ChatWave Messenger</h3>
+            <button onclick="document.getElementById(`projectInfoModal`).classList.add(`hidden`); document.getElementById(`projectInfoModal`).classList.remove(`flex`);" class="text-gray-400 hover:text-white transition"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg></button>
+        </div>
+        <div class="p-6 space-y-6">
+            <div>
+                <h4 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Project Overview</h4>
+                <p class="text-gray-300 text-sm leading-relaxed">This project is a high-fidelity prototype built to demonstrate production-level UI/UX and functional architecture within a developer portfolio ecosystem.</p>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Technologies Used</h4>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-indigo-500/10 text-indigo-400 text-xs font-semibold rounded-full border border-indigo-500/20">JS Timers</span><span class="px-3 py-1 bg-indigo-500/10 text-indigo-400 text-xs font-semibold rounded-full border border-indigo-500/20">CSS Scroll</span>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Key Features & Architecture</h4>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-green-500/10 text-green-400 text-xs font-semibold rounded-full border border-green-500/20">Chat simulation</span><span class="px-3 py-1 bg-green-500/10 text-green-400 text-xs font-semibold rounded-full border border-green-500/20">Scroll-to-bottom logic</span><span class="px-3 py-1 bg-green-500/10 text-green-400 text-xs font-semibold rounded-full border border-green-500/20">Form Event Cancelling</span>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gray-800 p-6 flex justify-between items-center border-t border-gray-700">
+            <a href="../../projects.html" class="text-sm font-medium text-gray-400 hover:text-white transition group">&larr; <span class="group-hover:underline">Back to Portfolio</span></a>
+            <a href="https://github.com/kunalchaudhary6006" target="_blank" class="px-4 py-2 bg-white text-black font-bold text-sm rounded-lg hover:bg-gray-200 transition shadow-lg shadow-white/10">View Source</a>
+        </div>
+    </div>
+</div>
+<!-- PROJECT_INFO_MODAL_END -->
+</body></html>

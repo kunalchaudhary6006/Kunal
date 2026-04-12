@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Kunal Chaudhary</title>
+    <meta name="description"
+        content="Featured projects and websites built by Kunal Chaudhary. Developer, AI Builder, and Entrepreneur.">
+    <meta name="e13d34eef2037f9154ef7dadaa5edc844278c892" content="e13d34eef2037f9154ef7dadaa5edc844278c892" />
+    <meta name="monetag" content="495d2a28e6e4f6d78d9687c6198d7eb5">
+
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6', // Teal base
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        dark: {
+                            bg: '#0a0a0b',
+                            card: '#111113',
+                            border: '#27272a',
+                            text: '#fafafa',
+                            muted: '#a1a1aa'
+                        },
+                        light: {
+                            bg: '#fafafa',
+                            card: '#ffffff',
+                            border: '#e4e4e7',
+                            text: '#09090b',
+                            muted: '#71717a'
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+</head>
+
+<body
+    class="bg-light-bg text-light-text dark:bg-dark-bg dark:text-dark-text transition-colors duration-300 antialiased font-sans selection:bg-primary-500 selection:text-white relative overflow-x-hidden">
+
+    <!-- Abstract Background Blobs -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+        <div
+            class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-primary-400 rounded-full mix-blend-multiply filter blur-[128px] opacity-30 dark:opacity-20 animate-blob">
+        </div>
+        <div
+            class="absolute top-[20%] right-[-10%] w-96 h-96 bg-blue-400 rounded-full mix-blend-multiply filter blur-[128px] opacity-30 dark:opacity-20 animate-blob animation-delay-2000">
+        </div>
+        <div
+            class="absolute bottom-[-20%] left-[20%] w-96 h-96 bg-purple-400 rounded-full mix-blend-multiply filter blur-[128px] opacity-30 dark:opacity-20 animate-blob animation-delay-4000">
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-light-card/80 dark:bg-dark-bg/80 backdrop-blur-md border-b border-light-border dark:border-dark-border"
+        id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html"
+                        class="font-heading font-bold text-2xl tracking-tight hover:text-primary-500 transition-colors">
+                        Kunal<span class="text-primary-500">.</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="about.html" class="text-sm font-medium hover:text-primary-500 transition-colors">About</a>
+                    <a href="resume.html"
+                        class="text-sm font-medium hover:text-primary-500 transition-colors">Resume</a>
+                    <a href="projects.html" class="text-sm font-medium text-primary-500 transition-colors">Projects</a>
+                    <a href="websites.html"
+                        class="text-sm font-medium hover:text-primary-500 transition-colors">Websites</a>
+                    <a href="contact.html"
+                        class="text-sm font-medium hover:text-primary-500 transition-colors">Contact</a>
+
+                    <button id="theme-toggle"
+                        class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors"
+                        aria-label="Toggle Dark Mode">
+                        <i class="fa-solid fa-moon text-lg dark:hidden"></i>
+                        <i class="fa-solid fa-sun text-lg hidden dark:block text-yellow-400"></i>
+                    </button>
+
+                    <a href="contact.html"
+                        class="bg-light-text dark:bg-white text-white dark:text-dark-bg px-5 py-2.5 rounded-full text-sm font-medium hover:bg-primary-600 dark:hover:bg-primary-400 transition-all transform hover:scale-105 shadow-lg">
+                        Let's Talk
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center space-x-4">
+                    <button id="theme-toggle-mobile"
+                        class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+                        <i class="fa-solid fa-moon text-lg dark:hidden"></i>
+                        <i class="fa-solid fa-sun text-lg hidden dark:block text-yellow-400"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-2xl focus:outline-none">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu"
+            class="md:hidden hidden bg-light-card/95 dark:bg-dark-card/95 backdrop-blur-lg border-b border-light-border dark:border-dark-border shadow-xl absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-1 sm:px-3 flex flex-col items-center">
+                <a href="about.html"
+                    class="mobile-link block px-3 py-3 rounded-md text-base font-medium hover:text-primary-500 w-full text-center">About</a>
+                <a href="resume.html"
+                    class="mobile-link block px-3 py-3 rounded-md text-base font-medium hover:text-primary-500 w-full text-center">Resume</a>
+                <a href="projects.html"
+                    class="mobile-link block px-3 py-3 rounded-md text-base font-medium text-primary-500 w-full text-center">Projects</a>
+                <a href="websites.html"
+                    class="mobile-link block px-3 py-3 rounded-md text-base font-medium hover:text-primary-500 w-full text-center">Websites</a>
+                <a href="contact.html"
+                    class="mobile-link block px-3 py-3 rounded-md text-base font-medium hover:text-primary-500 w-full text-center">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-32">
+        <!-- Top Banner Ad -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+            <div class="w-full flex justify-center">
+                <div
+                    class="w-full max-w-[970px] flex flex-col items-center justify-center min-h-[90px] relative overflow-hidden bg-white/5 dark:bg-black/5 rounded-xl backdrop-blur-sm border border-light-border/50 dark:border-dark-border/50">
+                    <script type="text/javascript">
+                        atOptions = {
+                            'key': 'bc6174f9a87af5cb737f7a5d39c57508',
+                            'format': 'iframe',
+                            'height': 90,
+                            'width': 728,
+                            'params': {}
+                        };
+                    </script>
+                    <script type="text/javascript"
+                        src="https://www.highperformanceformat.com/bc6174f9a87af5cb737f7a5d39c57508/invoke.js"></script>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects Header -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12" data-aos="fade-up">
+            <h1 class="font-heading text-4xl md:text-6xl font-extrabold tracking-tight mb-4">
+                My <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-primary-500 to-blue-500">Projects</span>
+            </h1>
+            <p class="text-xl text-light-muted dark:text-dark-muted max-w-2xl">
+                A comprehensive showcase of my products, software solutions, and creative experiments.
+            </p>
+        </div>
+
+        <!-- Featured Projects Section -->
+        <section id="projects" class="py-12 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Project 1 -->
+                    <div class="group bg-light-card dark:bg-dark-card rounded-2xl overflow-hidden border border-light-border dark:border-dark-border hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 transform hover:-translate-y-2"
+                        data-aos="fade-up" data-aos-delay="100">
+                        <div class="relative overflow-hidden aspect-video">
+                            <img src="assets/vcsd_cover.png" alt="Virtual Crime Scene Investigation"
+                                class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                                <div class="flex gap-4 w-full">
+                                    <a href="project/VCSD/index.html"
+                                        class="flex-1 bg-primary-500 text-white text-center py-2 rounded-lg font-medium hover:bg-primary-600 transition-colors">Live
+                                        View</a>
+                                    <a href="https://github.com/kunalchaudhary6006" target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="flex-1 bg-white/20 backdrop-blur-md text-white border border-white/30 text-center py-2 rounded-lg font-medium hover:bg-white/30 transition-colors"><i
+                                            class="fa-brands fa-github mr-2"></i>Code</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 md:p-8">
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span
+                                    class="px-3 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">HTML5</span>
+                                <span
+                                    class="px-3 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400">Vanilla
+                                    JS</span>
+                                <span
+                                    class="px-3 py-1 text-xs font-semibold rounded-full bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-400">CSS3</span>
+                            </div>
+                            <h3
+                                class="font-heading text-2xl font-bold mb-3 group-hover:text-primary-500 transition-colors">
+                                Virtual Crime Scene Investigation</h3>
+                            <p class="text-light-muted dark:text-dark-muted text-sm leading-relaxed mb-6">
+                                A multi-level interactive browser game. Solve challenging crime cases using advanced
+                                logic
+                                and reasoning, featuring multiple interconnected levels, suspect interviews, and
+                                evidence
+                                analysis.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="group bg-light-card dark:bg-dark-card rounded-2xl overflow-hidden border border-light-border dark:border-dark-border hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 transform hover:-translate-y-2"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <div class="relative overflow-hidden aspect-video">
+                            <img src="assets/resume_gen_cover.png" alt="AI Resume Generator"
+                                class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                                <div class="flex gap-4 w-full">
+                                    <a href="project/AI resume generator/index.html.html"
+                                        class="flex-1 bg-primary-500 text-white text-center py-2 rounded-lg font-medium hover:bg-primary-600 transition-colors">Live
+                                        View</a>
+                                    <a href="https://github.com/kunalchaudhary6006" target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="flex-1 bg-white/20 backdrop-blur-md text-white border border-white/30 text-center py-2 rounded-lg font-medium hover:bg-white/30 transition-colors"><i
+                                            class="fa-brands fa-github mr-2"></i>Code</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 md:p-8">
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span
+                                    class="px-3 py-1 text-xs font-semibold rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400">Prompt
+                                    Eng.</span>
+                                <span
+                                    class="px-3 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">AI
+                                    APIs</span>
+                                <span
+                                    class="px-3 py-1 text-xs font-semibold rounded-full bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400">Frontend
+                                    Dev</span>
+                            </div>
+                            <h3
+                                class="font-heading text-2xl font-bold mb-3 group-hover:text-primary-500 transition-colors">
+                                AI Resume Generator</h3>
+                            <p class="text-light-muted dark:text-dark-muted text-sm leading-relaxed mb-6">
+                                A smart web application that leverages Artificial Intelligence to instantly generate
+                                perfectly structured, professional resumes from basic user inputs and experience
+                                summaries.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="group bg-light-card dark:bg-dark-card rounded-2xl overflow-hidden border border-light-border dark:border-dark-border hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 transform hover:-translate-y-2 md:col-span-2"
+                        data-aos="fade-up" data-aos-delay="300">
+                        <div class="flex flex-col lg:flex-row h-full">
+                            <div class="relative overflow-hidden lg:w-3/5">
+                                <img src="assets/cube-thumb.png" alt="3D Cube Project"
+                                    class="w-full h-full object-cover min-h-[300px] transform group-hover:scale-105 transition-transform duration-700">
+                            </div>
+                            <div class="p-6 md:p-8 lg:w-2/5 flex flex-col justify-center">
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span
+                                        class="px-3 py-1 text-xs font-semibold rounded-full bg-[#fbbc04]/10 text-[#fbbc04] border border-[#fbbc04]/20">Three.js</span>
+                                    <span
+                                        class="px-3 py-1 text-xs font-semibold rounded-full bg-[#38bdf8]/10 text-[#38bdf8] border border-[#38bdf8]/20">WebGL</span>
+                                    <span
+                                        class="px-3 py-1 text-xs font-semibold rounded-full bg-teal-500/10 text-teal-500 border border-teal-500/20">Interactive</span>
+                                </div>
+                                <h3
+                                    class="font-heading text-2xl font-bold mb-3 group-hover:text-primary-500 transition-colors">
+                                    The 3D Cube Experience</h3>
+                                <p class="text-light-muted dark:text-dark-muted text-sm leading-relaxed mb-6">
+                                    An interactive, fully manipulatable 3D Rubik's Cube simulation built on the web.
+                                    Features smooth animations, dynamic lighting, and advanced WebGL rendering
+                                    techniques.
+                                </p>
+                                <div class="flex gap-4 mt-auto">
+                                    <a href="project/the-cube-tcw/the-cube/dist/index.html"
+                                        class="px-6 py-2 bg-primary-500 text-white rounded-lg font-medium hover:bg-primary-600 transition-colors">See
+                                        Live Project</a>
+                                    <a href="https://github.com/kunalchaudhary6006" target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="px-6 py-2 border border-light-border dark:border-dark-border hover:border-primary-500 dark:hover:border-primary-500 rounded-lg font-medium transition-colors"><i
+                                            class="fa-brands fa-github text-xl"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+<!-- Generated Project: Blogify Hub -->
+<div class="group bg-light-card dark:bg-dark-card rounded-2xl overflow-hidden border border-light-border dark:border-dark-border hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+    <div class="relative overflow-hidden aspect-video">
+        \n        <img src="assets/Blogify-Hub.png" alt="Blogify Hub" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="flex gap-4 w-full">
+                <a href="project/Blogify-Hub/index.html" class="flex-1 bg-primary-500 text-white text-center py-2 rounded-lg font-medium hover:bg-primary-600 transition-colors">Live View</a>
+                <a href="https://github.com/kunalchaudhary6006" target="_blank" rel="noopener noreferrer" class="flex-1 bg-white/20 backdrop-blur-md text-white border border-white/30 text-center py-2 rounded-lg font-medium hover:bg-white/30 transition-colors"><i class="fa-brands fa-github mr-2"></i>Code</a>
+            </div>
+        </div>
+    </div>
+    <div class="p-6 md:p-8">
+        <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">React</span><span class="px-3 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400">MDX</span></div>
+        <h3 class="font-heading text-2xl font-bold mb-3 group-hover:text-primary-500 transition-colors">Blogify Hub</h3>
+        <p class="text-light-muted dark:text-dark-muted text-sm leading-relaxed mb-6">A minimalist Markdown blog platform with reading time estimation.</p>
+    </div>
+</div>
+<!-- Generated Project: RecipeRadar -->
+<div class="group bg-light-card dark:bg-dark-card rounded-2xl overflow-hidden border border-light-border dark:border-dark-border hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+    <div class="relative overflow-hidden aspect-video">
+        \n        <img src="assets/RecipeRadar.png" alt="RecipeRadar" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="flex gap-4 w-full">
+                <a href="project/RecipeRadar/index.html" class="flex-1 bg-primary-500 text-white text-center py-2 rounded-lg font-medium hover:bg-primary-600 transition-colors">Live View</a>
+                <a href="https://github.com/kunalchaudhary6006" target="_blank" rel="noopener noreferrer" class="flex-1 bg-white/20 backdrop-blur-md text-white border border-white/30 text-center py-2 rounded-lg font-medium hover:bg-white/30 transition-colors"><i class="fa-brands fa-github mr-2"></i>Code</a>
+            </div>
+        </div>
+    </div>
+    <div class="p-6 md:p-8">
+        <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400">JS</span><span class="px-3 py-1 text-xs font-semibold rounded-full bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-400">API</span></div>
+        <h3 class="font-heading text-2xl font-bold mb-3 group-hover:text-primary-500 transition-colors">RecipeRadar</h3>
+        <p class="text-light-muted dark:text-dark-muted text-sm leading-relaxed mb-6">Find ingredients and instructions instantly using smart recipe search.</p>
+    </div>
+</div>
+<!-- Generated Project: WeatherSphere -->
+<div class="group bg-light-card dark:bg-dark-card rounded-2xl overflow-hidden border border-light-border dark:border-dark-border hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+    <div class="relative overflow-hidden aspect-video">
+        \n        <img src="assets/WeatherSphere.png" alt="WeatherSphere" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="flex gap-4 w-full">
+                <a href="project/WeatherSphere/index.html" class="flex-1 bg-primary-500 text-white text-center py-2 rounded-lg font-medium hover:bg-primary-600 transition-colors">Live View</a>
+                <a href="https://github.com/kunalchaudhary6006" target="_blank" rel="noopener noreferrer" class="flex-1 bg-white/20 backdrop-blur-md text-white border border-white/30 text-center py-2 rounded-lg font-medium hover:bg-white/30 transition-colors"><i class="fa-brands fa-github mr-2"></i>Code</a>
+            </div>
+        </div>
+    </div>
+    <div class="p-6 md:p-8">
+        <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 text-xs font-semibold rounded-full bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-400">HTML5</span><span class="px-3 py-1 text-xs font-semibold rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400">Weather API</span></div>
+        <h3 class="font-heading text-2xl font-bold mb-3 group-hover:text-primary-500 transition-colors">WeatherSphere</h3>
+        <p class="text-light-muted dark:text-dark-muted text-sm leading-relaxed mb-6">Real-time global weather tracking with dynamic atmospheric visualizations.</p>
+    </div>
+</div>
+<!-- Generated Project: ShopSmart UI -->
+<div class="group bg-light-card dark:bg-dark-card rounded-2xl overflow-hidden border border-light-border dark:border-dark-border hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+    <div class="relative overflow-hidden aspect-video">
+        \n        <img src="assets/ShopSmart-UI.png" alt="ShopSmart UI" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="flex gap-4 w-full">
+                <a href="project/ShopSmart-UI/index.html" class="flex-1 bg-primary-500 text-white text-center py-2 rounded-lg font-medium hover:bg-primary-600 transition-colors">Live View</a>
+                <a href="https://github.com/kunalchaudhary6006" target="_blank" rel="noopener noreferrer" class="flex-1 bg-white/20 backdrop-blur-md text-white border border-white/30 text-center py-2 rounded-lg font-medium hover:bg-white/30 transition-colors"><i class="fa-brands fa-github mr-2"></i>Code</a>
+            </div>
+        </div>
+    </div>
+    <div class="p-6 md:p-8">
+        <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 text-xs font-semibold rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400">Vue</span><span class="px-3 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">CSS</span></div>
+        <h3 class="font-heading text-2xl font-bold mb-3 group-hover:text-primary-500 transition-colors">ShopSmart UI</h3>
+        <p class="text-light-muted dark:text-dark-muted text-sm leading-relaxed mb-6">High-conversion e-commerce product template with cart management.</p>
+    </div>
+</div>
+<!-- Generated Project: BeatFlow Player -->
+<div class="group bg-light-card dark:bg-dark-card rounded-2xl overflow-hidden border border-light-border dark:border-dark-border hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+    <div class="relative overflow-hidden aspect-video">
+        \n        <img src="assets/BeatFlow-Player.png" alt="BeatFlow Player" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="flex gap-4 w-full">
+                <a href="project/BeatFlow-Player/index.html" class="flex-1 bg-primary-500 text-white text-center py-2 rounded-lg font-medium hover:bg-primary-600 transition-colors">Live View</a>
+                <a href="https://github.com/kunalchaudhary6006" target="_blank" rel="noopener noreferrer" class="flex-1 bg-white/20 backdrop-blur-md text-white border border-white/30 text-center py-2 rounded-lg font-medium hover:bg-white/30 transition-colors"><i class="fa-brands fa-github mr-2"></i>Code</a>
+            </div>
+        </div>
+    </div>
+    <div class="p-6 md:p-8">
+        <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">JS</span><span class="px-3 py-1 text-xs font-semibold rounded-full bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400">Audio</span></div>
+        <h3 class="font-heading text-2xl font-bold mb-3 group-hover:text-primary-500 transition-colors">BeatFlow Player</h3>
+        <p class="text-light-muted dark:text-dark-muted text-sm leading-relaxed mb-6">Sleek UI for audio playback with Web Audio API waveform visualizer.</p>
+    </div>
+</div>
+<!-- Generated Project: TaskForge Kanban -->
+<div class="group bg-light-card dark:bg-dark-card rounded-2xl overflow-hidden border border-light-border dark:border-dark-border hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+    <div class="relative overflow-hidden aspect-video">
+        \n        <img src="assets/TaskForge-Kanban.jpg" alt="TaskForge Kanban" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="flex gap-4 w-full">
+                <a href="project/TaskForge-Kanban/index.html" class="flex-1 bg-primary-500 text-white text-center py-2 rounded-lg font-medium hover:bg-primary-600 transition-colors">Live View</a>
+                <a href="https://github.com/kunalchaudhary6006" target="_blank" rel="noopener noreferrer" class="flex-1 bg-white/20 backdrop-blur-md text-white border border-white/30 text-center py-2 rounded-lg font-medium hover:bg-white/30 transition-colors"><i class="fa-brands fa-github mr-2"></i>Code</a>
+            </div>
+        </div>
+    </div>
+    <div class="p-6 md:p-8">
+        <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 text-xs font-semibold rounded-full bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400">React Component</span></div>
+        <h3 class="font-heading text-2xl font-bold mb-3 group-hover:text-primary-500 transition-colors">TaskForge Kanban</h3>
+        <p class="text-light-muted dark:text-dark-muted text-sm leading-relaxed mb-6">Agile Kanban board with drag-and-drop task state persistence.</p>
+    </div>
+</div>
+<!-- Generated Project: DoTrack (To-Do Manager) -->
+<div class="group bg-light-card dark:bg-dark-card rounded-2xl overflow-hidden border border-light-border dark:border-dark-border hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+    <div class="relative overflow-hidden aspect-video">
+        \n        <img src="assets/DoTrack.jpg" alt="DoTrack (To-Do Manager)" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="flex gap-4 w-full">
+                <a href="project/DoTrack/index.html" class="flex-1 bg-primary-500 text-white text-center py-2 rounded-lg font-medium hover:bg-primary-600 transition-colors">Live View</a>
+                <a href="https://github.com/kunalchaudhary6006" target="_blank" rel="noopener noreferrer" class="flex-1 bg-white/20 backdrop-blur-md text-white border border-white/30 text-center py-2 rounded-lg font-medium hover:bg-white/30 transition-colors"><i class="fa-brands fa-github mr-2"></i>Code</a>
+            </div>
+        </div>
+    </div>
+    <div class="p-6 md:p-8">
+        <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 text-xs font-semibold rounded-full bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-400">Vanilla JS</span></div>
+        <h3 class="font-heading text-2xl font-bold mb-3 group-hover:text-primary-500 transition-colors">DoTrack (To-Do Manager)</h3>
+        <p class="text-light-muted dark:text-dark-muted text-sm leading-relaxed mb-6">Advanced to-do list with local storage, priority levels, and search.</p>
+    </div>
+</div>
+<!-- Generated Project: FinanceFlow Tracker -->
+<div class="group bg-light-card dark:bg-dark-card rounded-2xl overflow-hidden border border-light-border dark:border-dark-border hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+    <div class="relative overflow-hidden aspect-video">
+        \n        <img src="assets/FinanceFlow-Tracker.jpg" alt="FinanceFlow Tracker" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="flex gap-4 w-full">
+                <a href="project/FinanceFlow-Tracker/index.html" class="flex-1 bg-primary-500 text-white text-center py-2 rounded-lg font-medium hover:bg-primary-600 transition-colors">Live View</a>
+                <a href="https://github.com/kunalchaudhary6006" target="_blank" rel="noopener noreferrer" class="flex-1 bg-white/20 backdrop-blur-md text-white border border-white/30 text-center py-2 rounded-lg font-medium hover:bg-white/30 transition-colors"><i class="fa-brands fa-github mr-2"></i>Code</a>
+            </div>
+        </div>
+    </div>
+    <div class="p-6 md:p-8">
+        <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400">Chart.js</span><span class="px-3 py-1 text-xs font-semibold rounded-full bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400">JS</span></div>
+        <h3 class="font-heading text-2xl font-bold mb-3 group-hover:text-primary-500 transition-colors">FinanceFlow Tracker</h3>
+        <p class="text-light-muted dark:text-dark-muted text-sm leading-relaxed mb-6">Expense tracking and dynamic Chart.js data visualization dashboard.</p>
+    </div>
+</div>
+<!-- Generated Project: CineScope Finder -->
+<div class="group bg-light-card dark:bg-dark-card rounded-2xl overflow-hidden border border-light-border dark:border-dark-border hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+    <div class="relative overflow-hidden aspect-video">
+        \n        <img src="assets/CineScope-Finder.jpg" alt="CineScope Finder" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="flex gap-4 w-full">
+                <a href="project/CineScope-Finder/index.html" class="flex-1 bg-primary-500 text-white text-center py-2 rounded-lg font-medium hover:bg-primary-600 transition-colors">Live View</a>
+                <a href="https://github.com/kunalchaudhary6006" target="_blank" rel="noopener noreferrer" class="flex-1 bg-white/20 backdrop-blur-md text-white border border-white/30 text-center py-2 rounded-lg font-medium hover:bg-white/30 transition-colors"><i class="fa-brands fa-github mr-2"></i>Code</a>
+            </div>
+        </div>
+    </div>
+    <div class="p-6 md:p-8">
+        <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 text-xs font-semibold rounded-full bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400">API</span><span class="px-3 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">React</span></div>
+        <h3 class="font-heading text-2xl font-bold mb-3 group-hover:text-primary-500 transition-colors">CineScope Finder</h3>
+        <p class="text-light-muted dark:text-dark-muted text-sm leading-relaxed mb-6">Search movies using external APIs with trailers and rating filters.</p>
+    </div>
+</div>
+<!-- Generated Project: SocialPulse Dashboard -->
+<div class="group bg-light-card dark:bg-dark-card rounded-2xl overflow-hidden border border-light-border dark:border-dark-border hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+    <div class="relative overflow-hidden aspect-video">
+        \n        <img src="assets/SocialPulse-Dashboard.jpg" alt="SocialPulse Dashboard" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="flex gap-4 w-full">
+                <a href="project/SocialPulse-Dashboard/index.html" class="flex-1 bg-primary-500 text-white text-center py-2 rounded-lg font-medium hover:bg-primary-600 transition-colors">Live View</a>
+                <a href="https://github.com/kunalchaudhary6006" target="_blank" rel="noopener noreferrer" class="flex-1 bg-white/20 backdrop-blur-md text-white border border-white/30 text-center py-2 rounded-lg font-medium hover:bg-white/30 transition-colors"><i class="fa-brands fa-github mr-2"></i>Code</a>
+            </div>
+        </div>
+    </div>
+    <div class="p-6 md:p-8">
+        <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">CSS Grid</span><span class="px-3 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400">UI</span></div>
+        <h3 class="font-heading text-2xl font-bold mb-3 group-hover:text-primary-500 transition-colors">SocialPulse Dashboard</h3>
+        <p class="text-light-muted dark:text-dark-muted text-sm leading-relaxed mb-6">Analytics overview interface for social media growth tracking.</p>
+    </div>
+</div>
+<!-- Generated Project: LaunchPad Landing -->
+<div class="group bg-light-card dark:bg-dark-card rounded-2xl overflow-hidden border border-light-border dark:border-dark-border hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+    <div class="relative overflow-hidden aspect-video">
+        \n        <img src="assets/LaunchPad-Landing.jpg" alt="LaunchPad Landing" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="flex gap-4 w-full">
+                <a href="project/LaunchPad-Landing/index.html" class="flex-1 bg-primary-500 text-white text-center py-2 rounded-lg font-medium hover:bg-primary-600 transition-colors">Live View</a>
+                <a href="https://github.com/kunalchaudhary6006" target="_blank" rel="noopener noreferrer" class="flex-1 bg-white/20 backdrop-blur-md text-white border border-white/30 text-center py-2 rounded-lg font-medium hover:bg-white/30 transition-colors"><i class="fa-brands fa-github mr-2"></i>Code</a>
+            </div>
+        </div>
+    </div>
+    <div class="p-6 md:p-8">
+        <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400">HTML5</span><span class="px-3 py-1 text-xs font-semibold rounded-full bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-400">Tailwind</span></div>
+        <h3 class="font-heading text-2xl font-bold mb-3 group-hover:text-primary-500 transition-colors">LaunchPad Landing</h3>
+        <p class="text-light-muted dark:text-dark-muted text-sm leading-relaxed mb-6">High-converting startup SaaS landing page designed for engagement.</p>
+    </div>
+</div>
+<!-- Generated Project: PixelGallery -->
+<div class="group bg-light-card dark:bg-dark-card rounded-2xl overflow-hidden border border-light-border dark:border-dark-border hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+    <div class="relative overflow-hidden aspect-video">
+        \n        <img src="assets/PixelGallery.jpg" alt="PixelGallery" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="flex gap-4 w-full">
+                <a href="project/PixelGallery/index.html" class="flex-1 bg-primary-500 text-white text-center py-2 rounded-lg font-medium hover:bg-primary-600 transition-colors">Live View</a>
+                <a href="https://github.com/kunalchaudhary6006" target="_blank" rel="noopener noreferrer" class="flex-1 bg-white/20 backdrop-blur-md text-white border border-white/30 text-center py-2 rounded-lg font-medium hover:bg-white/30 transition-colors"><i class="fa-brands fa-github mr-2"></i>Code</a>
+            </div>
+        </div>
+    </div>
+    <div class="p-6 md:p-8">
+        <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 text-xs font-semibold rounded-full bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-400">JS</span><span class="px-3 py-1 text-xs font-semibold rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400">CSS</span></div>
+        <h3 class="font-heading text-2xl font-bold mb-3 group-hover:text-primary-500 transition-colors">PixelGallery</h3>
+        <p class="text-light-muted dark:text-dark-muted text-sm leading-relaxed mb-6">Masonry layout image gallery featuring performant infinite scroll.</p>
+    </div>
+</div>
+<!-- Generated Project: QuizMaster AI -->
+<div class="group bg-light-card dark:bg-dark-card rounded-2xl overflow-hidden border border-light-border dark:border-dark-border hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+    <div class="relative overflow-hidden aspect-video">
+        \n        <img src="assets/QuizMaster-AI.jpg" alt="QuizMaster AI" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="flex gap-4 w-full">
+                <a href="project/QuizMaster-AI/index.html" class="flex-1 bg-primary-500 text-white text-center py-2 rounded-lg font-medium hover:bg-primary-600 transition-colors">Live View</a>
+                <a href="https://github.com/kunalchaudhary6006" target="_blank" rel="noopener noreferrer" class="flex-1 bg-white/20 backdrop-blur-md text-white border border-white/30 text-center py-2 rounded-lg font-medium hover:bg-white/30 transition-colors"><i class="fa-brands fa-github mr-2"></i>Code</a>
+            </div>
+        </div>
+    </div>
+    <div class="p-6 md:p-8">
+        <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 text-xs font-semibold rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400">JS</span><span class="px-3 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">Logic</span></div>
+        <h3 class="font-heading text-2xl font-bold mb-3 group-hover:text-primary-500 transition-colors">QuizMaster AI</h3>
+        <p class="text-light-muted dark:text-dark-muted text-sm leading-relaxed mb-6">Interactive SPA quiz format with instant gamified scoring systems.</p>
+    </div>
+</div>
+<!-- Generated Project: TravelNest Booking UI -->
+<div class="group bg-light-card dark:bg-dark-card rounded-2xl overflow-hidden border border-light-border dark:border-dark-border hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+    <div class="relative overflow-hidden aspect-video">
+        <img src="assets/TravelNest-Booking-UI.jpg" alt="TravelNest Booking UI" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="flex gap-4 w-full">
+                <a href="project/TravelNest-Booking-UI/index.html" class="flex-1 bg-primary-500 text-white text-center py-2 rounded-lg font-medium hover:bg-primary-600 transition-colors">Live View</a>
+                <a href="https://github.com/kunalchaudhary6006" target="_blank" rel="noopener noreferrer" class="flex-1 bg-white/20 backdrop-blur-md text-white border border-white/30 text-center py-2 rounded-lg font-medium hover:bg-white/30 transition-colors"><i class="fa-brands fa-github mr-2"></i>Code</a>
+            </div>
+        </div>
+    </div>
+    <div class="p-6 md:p-8">
+        <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">Vue</span><span class="px-3 py-1 text-xs font-semibold rounded-full bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400">UI</span></div>
+        <h3 class="font-heading text-2xl font-bold mb-3 group-hover:text-primary-500 transition-colors">TravelNest Booking UI</h3>
+        <p class="text-light-muted dark:text-dark-muted text-sm leading-relaxed mb-6">Modern flight and hotel booking interfaces with date selection.</p>
+    </div>
+</div>
+<!-- Generated Project: MarkWrite Editor -->
+<div class="group bg-light-card dark:bg-dark-card rounded-2xl overflow-hidden border border-light-border dark:border-dark-border hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+    <div class="relative overflow-hidden aspect-video">
+        \n        <img src="assets/MarkWrite-Editor.jpg" alt="MarkWrite Editor" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="flex gap-4 w-full">
+                <a href="project/MarkWrite-Editor/index.html" class="flex-1 bg-primary-500 text-white text-center py-2 rounded-lg font-medium hover:bg-primary-600 transition-colors">Live View</a>
+                <a href="https://github.com/kunalchaudhary6006" target="_blank" rel="noopener noreferrer" class="flex-1 bg-white/20 backdrop-blur-md text-white border border-white/30 text-center py-2 rounded-lg font-medium hover:bg-white/30 transition-colors"><i class="fa-brands fa-github mr-2"></i>Code</a>
+            </div>
+        </div>
+    </div>
+    <div class="p-6 md:p-8">
+        <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 text-xs font-semibold rounded-full bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400">JS</span><span class="px-3 py-1 text-xs font-semibold rounded-full bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-400">Markdown</span></div>
+        <h3 class="font-heading text-2xl font-bold mb-3 group-hover:text-primary-500 transition-colors">MarkWrite Editor</h3>
+        <p class="text-light-muted dark:text-dark-muted text-sm leading-relaxed mb-6">Split-pane live preview markdown note-taking application.</p>
+    </div>
+</div>
+<!-- Generated Project: FitTrack Pro -->
+<div class="group bg-light-card dark:bg-dark-card rounded-2xl overflow-hidden border border-light-border dark:border-dark-border hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+    <div class="relative overflow-hidden aspect-video">
+        \n        <img src="assets/FitTrack-Pro.jpg" alt="FitTrack Pro" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="flex gap-4 w-full">
+                <a href="project/FitTrack-Pro/index.html" class="flex-1 bg-primary-500 text-white text-center py-2 rounded-lg font-medium hover:bg-primary-600 transition-colors">Live View</a>
+                <a href="https://github.com/kunalchaudhary6006" target="_blank" rel="noopener noreferrer" class="flex-1 bg-white/20 backdrop-blur-md text-white border border-white/30 text-center py-2 rounded-lg font-medium hover:bg-white/30 transition-colors"><i class="fa-brands fa-github mr-2"></i>Code</a>
+            </div>
+        </div>
+    </div>
+    <div class="p-6 md:p-8">
+        <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 text-xs font-semibold rounded-full bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-400">UI/UX</span><span class="px-3 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400">JS</span></div>
+        <h3 class="font-heading text-2xl font-bold mb-3 group-hover:text-primary-500 transition-colors">FitTrack Pro</h3>
+        <p class="text-light-muted dark:text-dark-muted text-sm leading-relaxed mb-6">Health metrics and workout progression tracking dashboard.</p>
+    </div>
+</div>
+<!-- Generated Project: ChatWave Messenger -->
+<div class="group bg-light-card dark:bg-dark-card rounded-2xl overflow-hidden border border-light-border dark:border-dark-border hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+    <div class="relative overflow-hidden aspect-video">
+        \n        <img src="assets/ChatWave-Messenger.jpg" alt="ChatWave Messenger" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="flex gap-4 w-full">
+                <a href="project/ChatWave-Messenger/index.html" class="flex-1 bg-primary-500 text-white text-center py-2 rounded-lg font-medium hover:bg-primary-600 transition-colors">Live View</a>
+                <a href="https://github.com/kunalchaudhary6006" target="_blank" rel="noopener noreferrer" class="flex-1 bg-white/20 backdrop-blur-md text-white border border-white/30 text-center py-2 rounded-lg font-medium hover:bg-white/30 transition-colors"><i class="fa-brands fa-github mr-2"></i>Code</a>
+            </div>
+        </div>
+    </div>
+    <div class="p-6 md:p-8">
+        <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400">UI</span></div>
+        <h3 class="font-heading text-2xl font-bold mb-3 group-hover:text-primary-500 transition-colors">ChatWave Messenger</h3>
+        <p class="text-light-muted dark:text-dark-muted text-sm leading-relaxed mb-6">Real-time WebSocket chat interface styled like modern chat apps.</p>
+    </div>
+</div>
+<!-- Generated Project: Foodify Menu -->
+<div class="group bg-light-card dark:bg-dark-card rounded-2xl overflow-hidden border border-light-border dark:border-dark-border hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+    <div class="relative overflow-hidden aspect-video">
+        \n        <img src="assets/Foodify-Menu.jpg" alt="Foodify Menu" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="flex gap-4 w-full">
+                <a href="project/Foodify-Menu/index.html" class="flex-1 bg-primary-500 text-white text-center py-2 rounded-lg font-medium hover:bg-primary-600 transition-colors">Live View</a>
+                <a href="https://github.com/kunalchaudhary6006" target="_blank" rel="noopener noreferrer" class="flex-1 bg-white/20 backdrop-blur-md text-white border border-white/30 text-center py-2 rounded-lg font-medium hover:bg-white/30 transition-colors"><i class="fa-brands fa-github mr-2"></i>Code</a>
+            </div>
+        </div>
+    </div>
+    <div class="p-6 md:p-8">
+        <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 text-xs font-semibold rounded-full bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400">Mobile-First</span><span class="px-3 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">UI</span></div>
+        <h3 class="font-heading text-2xl font-bold mb-3 group-hover:text-primary-500 transition-colors">Foodify Menu</h3>
+        <p class="text-light-muted dark:text-dark-muted text-sm leading-relaxed mb-6">Digital QR-code reactive menu with category filtering capabilities.</p>
+    </div>
+</div>
+<!-- Generated Project: QuizCraft Generator -->
+<div class="group bg-light-card dark:bg-dark-card rounded-2xl overflow-hidden border border-light-border dark:border-dark-border hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+    <div class="relative overflow-hidden aspect-video">
+        \n        <img src="assets/QuizCraft-Generator.jpg" alt="QuizCraft Generator" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="flex gap-4 w-full">
+                <a href="project/QuizCraft-Generator/index.html" class="flex-1 bg-primary-500 text-white text-center py-2 rounded-lg font-medium hover:bg-primary-600 transition-colors">Live View</a>
+                <a href="https://github.com/kunalchaudhary6006" target="_blank" rel="noopener noreferrer" class="flex-1 bg-white/20 backdrop-blur-md text-white border border-white/30 text-center py-2 rounded-lg font-medium hover:bg-white/30 transition-colors"><i class="fa-brands fa-github mr-2"></i>Code</a>
+            </div>
+        </div>
+    </div>
+    <div class="p-6 md:p-8">
+        <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">AI</span><span class="px-3 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400">React UI</span></div>
+        <h3 class="font-heading text-2xl font-bold mb-3 group-hover:text-primary-500 transition-colors">QuizCraft Generator</h3>
+        <p class="text-light-muted dark:text-dark-muted text-sm leading-relaxed mb-6">AI-driven tool to generate complex questionnaires from basic topics.</p>
+    </div>
+</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Adsterra Native Banner -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <script async="async" data-cfasync="false"
+                src="https://pl28969781.profitablecpmratenetwork.com/e221c812264d348fd38b0834fa61895f/invoke.js"></script>
+            <div id="container-e221c812264d348fd38b0834fa61895f"></div>
+        </div>
+
+        <!-- Adsterra Referral Banner -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex justify-center">
+            <a href="https://beta.publishers.adsterra.com/referral/jwUPttbcb8" rel="nofollow">
+                <img alt="banner" src="https://landings-cdn.adsterratech.com/referralBanners/png/600%20x%20250%20px.png"
+                    class="rounded-xl shadow-lg border border-light-border dark:border-dark-border" />
+            </a>
+        </div>
+
+        <!-- Adsterra Intermediate Banner Ad -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex justify-center text-center">
+            <div
+                class="w-full max-w-[970px] flex flex-col items-center justify-center min-h-[90px] relative overflow-hidden">
+                <script type="text/javascript">
+                    atOptions = {
+                        'key': 'bc6174f9a87af5cb737f7a5d39c57508',
+                        'format': 'iframe',
+                        'height': 90,
+                        'width': 728,
+                        'params': {}
+                    };
+                </script>
+                <script type="text/javascript"
+                    src="https://www.highperformanceformat.com/bc6174f9a87af5cb737f7a5d39c57508/invoke.js"></script>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer
+        class="py-10 border-t border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg text-center lg:text-left">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row justify-between items-center gap-6">
+                <div>
+                    <a href="index.html" class="font-heading font-bold text-2xl tracking-tight">
+                        Kunal<span class="text-primary-500">.</span>
+                    </a>
+                    <p class="text-sm text-light-muted dark:text-dark-muted mt-2">© 2026 Kunal Chaudhary. All rights
+                        reserved.</p>
+                </div>
+
+                <div class="flex items-center gap-6 text-xl">
+                    <a href="https://www.linkedin.com/in/kunal-chaudhary-775a48392/" target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-light-muted dark:text-dark-muted hover:text-[#0077B5] transition-colors"
+                        aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="https://github.com/kunalchaudhary6006" target="_blank" rel="noopener noreferrer"
+                        class="text-light-muted dark:text-dark-muted hover:text-white dark:hover:text-white hover:bg-black p-1 rounded transition-colors"
+                        aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/script.js"></script>
+    <!-- Adsterra Social Bar Ad -->
+    <script type='text/javascript'
+        src='//pl28969480.profitablecpmratenetwork.com/c7/6c/a5/c76ca530cc77a830ccc73ad7170b76d8.js'></script>
+</body>
+
+</html>

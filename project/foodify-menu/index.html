@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en" class="dark"><head><title>Foodify Menu</title><script src="https://cdn.tailwindcss.com"></script></head><body class="bg-yellow-50 text-gray-900 font-sans pb-24">
+        <header class="bg-white p-6 shadow-sm sticky top-0 z-10 rounded-b-3xl">
+            <h1 class="text-3xl font-black text-orange-600 mb-4">Foodify.</h1>
+            <div class="flex gap-3 overflow-x-auto pb-2 scrollbar-hide" id="filters">
+                <button onclick="f('All')" class="px-5 py-2 font-bold rounded-full bg-orange-500 text-white whitespace-nowrap">All Items</button>
+                <button onclick="f('Burgers')" class="px-5 py-2 font-bold rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 whitespace-nowrap">Burgers</button>
+                <button onclick="f('Pizza')" class="px-5 py-2 font-bold rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 whitespace-nowrap">Pizza</button>
+            </div>
+        </header>
+        <main class="p-6"><div id="menu" class="space-y-6"></div></main>
+        <div class="fixed bottom-0 w-full p-4 bg-white border-t border-gray-200 flex justify-between items-center rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.05)]">
+            <div><span class="text-sm font-bold text-gray-500">Total:</span> <span id="total" class="font-black text-xl text-green-600">$0.00</span></div>
+            <button class="bg-black text-white px-8 py-3 rounded-full font-bold shadow-lg">Checkout</button>
+        </div><script src="script.js"></script>
+<!-- PROJECT_INFO_MODAL_START -->
+<div id="projectInfoFab" onclick="document.getElementById(`projectInfoModal`).classList.remove(`hidden`); document.getElementById(`projectInfoModal`).classList.add(`flex`);" class="fixed bottom-6 right-6 w-14 h-14 bg-indigo-600 hover:bg-indigo-500 text-white rounded-full flex items-center justify-center shadow-[0_10px_25px_rgba(79,70,229,0.5)] cursor-pointer z-50 hover:scale-110 transition-transform">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+</div>
+<div id="projectInfoModal" class="hidden fixed inset-0 z-[100] items-center justify-center px-4 bg-black/60 backdrop-blur-sm transition-all duration-300">
+    <div class="bg-gray-900 border border-gray-700 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden transform scale-100 transition-transform">
+        <div class="flex justify-between items-center p-6 border-b border-gray-800">
+            <h3 class="text-2xl font-bold text-white tracking-tight">Foodify Menu</h3>
+            <button onclick="document.getElementById(`projectInfoModal`).classList.add(`hidden`); document.getElementById(`projectInfoModal`).classList.remove(`flex`);" class="text-gray-400 hover:text-white transition"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg></button>
+        </div>
+        <div class="p-6 space-y-6">
+            <div>
+                <h4 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Project Overview</h4>
+                <p class="text-gray-300 text-sm leading-relaxed">This project is a high-fidelity prototype built to demonstrate production-level UI/UX and functional architecture within a developer portfolio ecosystem.</p>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Technologies Used</h4>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-indigo-500/10 text-indigo-400 text-xs font-semibold rounded-full border border-indigo-500/20">Mobile-First UI</span><span class="px-3 py-1 bg-indigo-500/10 text-indigo-400 text-xs font-semibold rounded-full border border-indigo-500/20">JS Filtering</span>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Key Features & Architecture</h4>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-green-500/10 text-green-400 text-xs font-semibold rounded-full border border-green-500/20">Array.filter() mapping</span><span class="px-3 py-1 bg-green-500/10 text-green-400 text-xs font-semibold rounded-full border border-green-500/20">Category rendering</span><span class="px-3 py-1 bg-green-500/10 text-green-400 text-xs font-semibold rounded-full border border-green-500/20">Cart Total computation</span>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gray-800 p-6 flex justify-between items-center border-t border-gray-700">
+            <a href="../../projects.html" class="text-sm font-medium text-gray-400 hover:text-white transition group">&larr; <span class="group-hover:underline">Back to Portfolio</span></a>
+            <a href="https://github.com/kunalchaudhary6006" target="_blank" class="px-4 py-2 bg-white text-black font-bold text-sm rounded-lg hover:bg-gray-200 transition shadow-lg shadow-white/10">View Source</a>
+        </div>
+    </div>
+</div>
+<!-- PROJECT_INFO_MODAL_END -->
+</body></html>
